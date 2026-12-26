@@ -1,111 +1,107 @@
 <!doctype html>
-<html lang="pt">
+<html lang="pt-PT">
 <head>
   <meta charset="utf-8">
-  <title>Portefólio – Projetos de web design | Clara Studio</title>
+  <title>Portefólio – Projectos de web design, lojas online e aplicações | Clara Studio</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  
+
   <!-- SEO Meta Tags -->
-  <meta name="description" content="Portefólio – Projetos de web design da Clara Studio: sites para PME, lojas online personalizadas e redesenhos focados em resultados.">
+  <meta name="description" content="Portefólio de projectos da Clara Studio: lojas online à medida, aplicações web com IA, websites rápidos para empresas e reestruturações focadas em resultados.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://clarastudio.pt/trabalhos/">
-  
+
   <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://clarastudio.pt/trabalhos/">
-  <meta property="og:title" content="Trabalhos — clara.">
-  <meta property="og:description" content="Portefólio – Projetos de web design da Clara Studio: sites para PME, lojas online personalizadas e redesenhos focados em resultados.">
+  <meta property="og:title" content="Trabalhos — Clara Studio">
+  <meta property="og:description" content="Portefólio de projectos da Clara Studio: lojas online à medida, aplicações web com IA e websites rápidos para empresas.">
   <meta property="og:image" content="https://clarastudio.pt/assets/media/og-image.jpg">
   <meta property="og:locale" content="pt_PT">
-  
+
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Trabalhos — clara.">
-  <meta name="twitter:description" content="Portefólio – Projetos de web design da Clara Studio: sites para PME, lojas online personalizadas e redesenhos focados em resultados.">
-  
+  <meta name="twitter:title" content="Trabalhos — Clara Studio">
+  <meta name="twitter:description" content="Portefólio de projectos da Clara Studio: lojas online à medida, aplicações web com IA e websites rápidos para empresas.">
+
   <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23000'/%3E%3Ctext x='50' y='68' text-anchor='middle' font-size='64' fill='%23fff' font-family='monospace' font-weight='400'%3Ec%3C/text%3E%3C/svg%3E">
-  
+
   <!-- Preconnect -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
   <link href="https://api.fontshare.com/v2/css?f[]=satoshi@300,400,500,700&display=swap" rel="stylesheet">
-  
+
   <!-- Theme -->
   <meta name="theme-color" content="#000000">
-  
+
   <link rel="stylesheet" href="/assets/styles.css">
-  
- </head>
+</head>
 
 <body>
-
-<div class="page-loader" aria-hidden="true">
-  <span class="loader-text">sys.init</span>
-  <div class="loader-bar"></div>
-</div>
 
 <header class="site-header">
   <nav class="nav" aria-label="Navegação principal">
     <a href="/" class="logo" aria-label="clara. — página inicial">– clara.</a>
     <button
+      type="button"
       class="menu-toggle"
       aria-label="Abrir menu"
-      aria-expanded="false">
+      aria-expanded="false"
+      aria-controls="main-nav">
       <span></span>
       <span></span>
       <span></span>
     </button>
-    <ul class="nav-links">
+    <ul class="nav-links" id="main-nav">
       <li><a href="/presenca-digital/">presença digital</a></li>
       <li><a href="/metodo/">método</a></li>
       <li><a href="/trabalhos/" aria-current="page">trabalhos</a></li>
-      <li><a href="/contacto/" class="nav-cta">fale connosco</a></li>
+      <li><a href="/contacto/" class="nav-cta" data-open-contact>fale connosco</a></li>
     </ul>
   </nav>
 </header>
 
-<main class="page trabalhos">
+<main class="page trabalhos" id="main-content">
 
   <!-- HERO -->
   <section class="hero" aria-labelledby="hero-title">
-    <h1 id="hero-title">trabalhos<br>— clara.</h1>
+    <p class="hero-kicker">Portefólio · Clara Studio</p>
+    <h1 id="hero-title">Trabalhos &amp; casos de estudo.</h1>
     <p class="subtitle">
-      Como penso um site.<br>
-      Dois exercícios de método aplicado à presença digital.
+      Lojas online à medida, aplicações web com IA e reestruturações de presença digital construídas para funcionar.
     </p>
+    <div class="hero-actions">
+      <a href="/contacto/" class="cta cta--primary" data-open-contact>Pedir proposta</a>
+      <a href="#loveletters" class="hero-secondary-link">Explorar projectos</a>
+    </div>
   </section>
 
   <!-- ============================================
-       PROJETO 01 — Love Letters (trabalho real)
+       CASO 01 — Love Letters (E-commerce & Backoffice à Medida)
        ============================================ -->
   <article class="exercise" id="loveletters">
     <header class="exercise-header">
-      <p class="exercise-label">
-        Projeto 01
-        <span class="tag tag--real">caso real</span>
-      </p>
-      <h2 class="exercise-title">love letters</h2>
+      <p class="case-study__meta">Caso 01 · E-commerce &amp; Backoffice à Medida</p>
+      <h2 class="exercise-title">Love Letters — Loja online bilingue e gestão dedicada</h2>
       <p class="exercise-intro">
-        Loja online personalizada com catálogo de produtos, gestão de encomendas e backoffice administrativo, desenvolvida pela Clara Studio.
-        O projecto incluiu também o redesenho do logotipo, a pedido da cliente, e uma experiência mobile pensada para compra rápida.
+        Reconstrução integral da loja online da Love Letters, concebida de raiz pela Clara Studio com foco em clareza de marca, conversão em telemóvel e autonomia diária de gestão.
       </p>
     </header>
 
     <div class="exercise-section">
       <h4>Comparação visual</h4>
       <p class="comparison-text">
-        <strong>Site original:</strong> presença existente da Love Letters antes da intervenção.<br>
-        <strong>Proposta:</strong> nova loja online com identidade revista, catálogo de produtos e backoffice dedicado.
+        <strong>Antes:</strong> presença original da Love Letters antes da intervenção.<br>
+        <strong>Depois:</strong> nova loja online bilingue (PT/EN) com personalização de peças, pagamentos integrados e backoffice dedicado.
       </p>
 
       <div class="comparison-grid">
         <article class="live-site">
           <header class="live-site-header">
             <span class="live-site-label live-site-label--original">site original</span>
-            <a href="https://weloveloveletters.com" target="_blank" rel="noopener" class="live-site-link">abrir site →</a>
+            <a href="https://weloveloveletters.com" target="_blank" rel="noopener noreferrer" class="live-site-link">abrir original →</a>
           </header>
           <div class="live-site-frame-wrapper">
             <iframe
@@ -117,10 +113,11 @@
           </div>
         </article>
 
+        <!-- SUBSTITUIR NO DIA DO LANÇAMENTO: trocar https://weloveloveletters.netlify.app pelo domínio final de produção da Love Letters (no link href e no iframe src) -->
         <article class="live-site">
           <header class="live-site-header">
-            <span class="live-site-label live-site-label--proposal">proposta</span>
-            <a href="https://weloveloveletters.netlify.app" target="_blank" rel="noopener" class="live-site-link">abrir proposta →</a>
+            <span class="live-site-label live-site-label--proposal">nova loja</span>
+            <a href="https://weloveloveletters.netlify.app" target="_blank" rel="noopener noreferrer" class="live-site-link">abrir nova loja →</a>
           </header>
           <div class="live-site-frame-wrapper">
             <iframe
@@ -136,39 +133,126 @@
 
     <div class="exercise-section">
       <div class="result-block">
-        <h4>O que se conseguiu</h4>
+        <h4>Valor entregue</h4>
         <ul class="result-list">
-          <li>Identidade visual mais clara com logotipo redesenhado</li>
-          <li>Catálogo de produtos preparado para navegação e compra</li>
-          <li>Backoffice administrativo para gestão de produtos e encomendas</li>
-          <li>Experiência mobile mais consistente entre marca, produto e conversão</li>
+          <li>Nova identidade digital bilingue (PT/EN)</li>
+          <li>Loja online completa com personalização de peças</li>
+          <li>Pagamentos por Stripe e transferência bancária com envio de comprovativo</li>
+          <li>Backoffice dedicado de gestão de produtos e encomendas</li>
         </ul>
       </div>
     </div>
   </article>
 
   <!-- ============================================
-       EXERCÍCIO 01 — Levett & Quinn (exercício)
+       CASO 02 — Ensaio (Produto Digital, Áudio em Tempo Real & IA)
        ============================================ -->
-  <article class="exercise">
+  <article class="exercise" id="ensaio">
     <header class="exercise-header">
-      <p class="exercise-label">
-        Projeto 02
-        <span class="tag">exercício de método</span>
-      </p>
-      <h2 class="exercise-title">reestruturação de site de serviços</h2>
+      <p class="case-study__meta">Caso 02 · Produto Próprio · Áudio em Tempo Real &amp; IA</p>
+      <h2 class="exercise-title">Ensaio — Aplicação de Treino de Texto para Teatro e Audiovisual</h2>
       <p class="exercise-intro">
-        Este projecto parte do site real de uma empresa de canalizações no Reino Unido.
-        O exercício consistiu em reorganizar a informação existente, com foco em clareza, 
-        hierarquia e leitura imediata — sem alterar serviços, textos ou identidade de base.
+        Produto digital próprio concebido e programado pela Clara Studio para apoiar actores, encenadores e equipas de audiovisual no estudo e memorização de texto.
       </p>
       <p class="exercise-intro">
-        Levett & Quinn presta serviços de canalização a clientes residenciais e comerciais.
-        O site original reúne toda a informação necessária, mas apresenta-a de forma contínua, 
-        com pouca hierarquia e sem distinguir prioridades para quem chega pela primeira vez.
+        Mais do que uma interface limpa, o Ensaio combina arquitectura web de baixa latência, áudio em tempo real e modelos de inteligência artificial aplicados a um contexto exigente de trabalho real.
       </p>
     </header>
-    
+
+    <div class="exercise-section">
+      <div class="ensaio-showcase">
+        <div class="ensaio-showcase__top">
+          <span class="ensaio-showcase__label">Arquitectura técnica &amp; módulos</span>
+          <span class="ensaio-showcase__context">Engenharia web · Voz neuronal PT-PT · IA aplicada</span>
+        </div>
+        <div class="ensaio-architecture">
+          <div class="ensaio-module">
+            <p class="ensaio-module__kicker">01 · Plataforma Web</p>
+            <h3 class="ensaio-module__title">Arquitectura web completa</h3>
+            <p class="ensaio-module__text">
+              Aplicação responsiva de baixa latência preparada para uso contínuo em sala de ensaio ou estudo individual.
+            </p>
+          </div>
+          <div class="ensaio-module">
+            <p class="ensaio-module__kicker">02 · Voz PT-PT</p>
+            <h3 class="ensaio-module__title">Reconhecimento de voz neuronal em tempo real</h3>
+            <p class="ensaio-module__text">
+              Processamento de fala em Português Europeu com detecção exacta de entradas, pausas e fidelidade ao guião.
+            </p>
+          </div>
+          <div class="ensaio-module">
+            <p class="ensaio-module__kicker">03 · Contra-cena</p>
+            <h3 class="ensaio-module__title">Síntese de voz com IA</h3>
+            <p class="ensaio-module__text">
+              Contra-cena interactiva com vozes naturais geradas por IA para ensaio autónomo de qualquer personagem.
+            </p>
+          </div>
+          <div class="ensaio-module">
+            <p class="ensaio-module__kicker">04 · Elencos &amp; Relatórios</p>
+            <h3 class="ensaio-module__title">Colaboração multi-utilizador e documentos</h3>
+            <p class="ensaio-module__text">
+              Espaços partilhados para elencos e geração automática de relatórios de desempenho e guiões estruturados.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="exercise-section">
+      <div class="result-block">
+        <h4>Capacidades de engenharia demonstradas</h4>
+        <ul class="result-list">
+          <li>Arquitectura web completa desenhada e implementada de raiz</li>
+          <li>Reconhecimento de voz neuronal em tempo real (PT-PT)</li>
+          <li>Síntese de voz com IA e colaboração multi-utilizador para elencos</li>
+          <li>Geração automática de relatórios de ensaio e guiões</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <!--
+  ======================================================================
+  CASO 03 — PRONTO A DESCOMENTAR QUANDO PUBLICADO
+  Artistas Unidos — Renovação Digital & Arquivo Cultural
+  ======================================================================
+  <article class="exercise" id="artistas-unidos">
+    <header class="exercise-header">
+      <p class="case-study__meta">Caso 03 · Cultura &amp; Arquivo Digital</p>
+      <h2 class="exercise-title">Artistas Unidos — Renovação Digital &amp; Arquivo Cultural</h2>
+      <p class="exercise-intro">
+        Renovação estrutural do website e organização do arquivo histórico de espectáculos, publicações e dramaturgia, com foco em pesquisa rápida, acessibilidade e gestão editorial simples.
+      </p>
+    </header>
+
+    <div class="exercise-section">
+      <div class="result-block">
+        <h4>Valor entregue</h4>
+        <ul class="result-list">
+          <li>Nova arquitectura de informação orientada a bilheteira e programação</li>
+          <li>Arquivo cultural pesquisável por temporada, autor e espectáculo</li>
+          <li>Sistema editorial leve para actualização autónoma pela equipa</li>
+          <li>Performance optimizada e SEO estruturado para património cultural</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+  -->
+
+  <!-- ============================================
+       PROJECTO 03 — Levett & Quinn (exercício de método)
+       ============================================ -->
+  <article class="exercise" id="levett">
+    <header class="exercise-header">
+      <p class="case-study__meta">Exercício de método · Reestruturação de site de serviços</p>
+      <h2 class="exercise-title">Levett &amp; Quinn — Reestruturação de site de serviços</h2>
+      <p class="exercise-intro">
+        Este projecto parte do site real de uma empresa de canalizações no Reino Unido.
+        O exercício consistiu em reorganizar a informação existente, com foco em clareza,
+        hierarquia e leitura imediata — sem alterar serviços, textos ou identidade de base.
+      </p>
+    </header>
+
     <div class="exercise-section">
       <h4>Problemas identificados</h4>
       <ul class="problem-list">
@@ -177,60 +261,39 @@
         <li>Percurso até ao contacto pouco evidente</li>
         <li>Página longa, densa e com esforço de leitura constante</li>
       </ul>
-      <p class="note-block">
-        Nada disto impede o site de funcionar — mas torna-o menos eficaz.
-      </p>
     </div>
-    
-    <div class="exercise-section">
-      <h4>Abordagem</h4>
-      <p style="font-family: var(--font-serif); margin-bottom: 1.25rem; line-height: 1.7;">
-        A proposta focou-se em:
-      </p>
-      <ol class="approach-steps">
-        <li>Clarificar a entrada, apresentando logo o tipo de serviços prestados</li>
-        <li>Organizar os serviços por categorias e níveis de importância</li>
-        <li>Separar informação operacional de informação institucional</li>
-        <li>Tornar o contacto visível sem o tornar intrusivo</li>
-      </ol>
-      <p class="note-block">
-        Todo o conteúdo utilizado já existia no site original.
-      </p>
-    </div>
-    
+
     <div class="exercise-section">
       <h4>Comparação visual</h4>
       <p class="comparison-text">
         <strong>Site original:</strong> informação contínua, com pouca hierarquia.<br>
         <strong>Proposta:</strong> estrutura clara, leitura por blocos e percursos evidentes.
       </p>
-      
+
       <div class="comparison-grid">
-        <!-- ANTES: Site original -->
         <div class="live-site">
           <div class="live-site-header">
             <span class="live-site-label live-site-label--original">site original</span>
-            <a href="https://www.levettandquinn.co.uk/" target="_blank" rel="noopener" class="live-site-link">abrir site →</a>
+            <a href="https://www.levettandquinn.co.uk/" target="_blank" rel="noopener noreferrer" class="live-site-link">abrir site →</a>
           </div>
           <div class="live-site-frame-wrapper">
-            <iframe 
-              src="https://www.levettandquinn.co.uk/" 
+            <iframe
+              src="https://www.levettandquinn.co.uk/"
               class="live-site-frame"
               loading="lazy"
-              title="Site original Levett & Quinn">
+              title="Site original Levett &amp; Quinn">
             </iframe>
           </div>
         </div>
-        
-        <!-- DEPOIS: Proposta -->
+
         <div class="live-site">
           <div class="live-site-header">
             <span class="live-site-label live-site-label--proposal">proposta</span>
-            <a href="/trabalhos/levett/depois-preview.html" target="_blank" class="live-site-link">abrir proposta →</a>
+            <a href="/trabalhos/levett/depois-preview.html" target="_blank" rel="noopener noreferrer" class="live-site-link">abrir proposta →</a>
           </div>
           <div class="live-site-frame-wrapper">
-            <iframe 
-              src="/trabalhos/levett/depois-preview.html" 
+            <iframe
+              src="/trabalhos/levett/depois-preview.html"
               class="live-site-frame"
               loading="lazy"
               title="Proposta de reestruturação">
@@ -239,7 +302,7 @@
         </div>
       </div>
     </div>
-    
+
     <div class="exercise-section">
       <div class="result-block">
         <h4>O que muda na prática</h4>
@@ -251,67 +314,30 @@
         </ul>
       </div>
     </div>
-    
-    <p class="note-block">
-      Este projecto é um exercício de método, desenvolvido a partir de um site real.<br>
-      Site original: <a href="https://www.levettandquinn.co.uk/" target="_blank" rel="noopener">levettandquinn.co.uk</a>
-    </p>
   </article>
 
   <!-- ============================================
-       EXERCÍCIO 02 — Portefólio (trabalho real)
+       PROJECTO 04 — Portefólio profissional
        ============================================ -->
-  <article class="exercise">
+  <article class="exercise" id="portefolio-multidisciplinar">
     <header class="exercise-header">
-      <p class="exercise-label">
-        Projeto 03
-        <span class="tag tag--real">caso real</span>
-      </p>
-      <h2 class="exercise-title">portefólio de profissional multidisciplinar</h2>
+      <p class="case-study__meta">Caso real · Presença editorial</p>
+      <h2 class="exercise-title">Portefólio de profissional multidisciplinar</h2>
       <p class="exercise-intro">
-        Este projecto consistiu na criação de um portefólio para um profissional com trabalho em várias áreas.
-        O principal desafio foi organizar essa diversidade sem a fragmentar, mantendo uma leitura clara 
-        do percurso e das diferentes frentes de trabalho.
-      </p>
-      <p class="exercise-intro">
-        O cliente desenvolve trabalho em diferentes áreas, com formatos, linguagens e públicos distintos.
-        O site precisava de apresentar essa diversidade sem criar ruído nem dispersão.
+        Criação de um portefólio para um profissional com trabalho em várias áreas, organizando essa diversidade sem a fragmentar e mantendo contenção visual.
       </p>
     </header>
-    
-    <div class="exercise-section">
-      <h4>Problema</h4>
-      <ul class="problem-list">
-        <li>Risco de fragmentação do percurso profissional</li>
-        <li>Dificuldade em apresentar várias áreas sem hierarquização forçada</li>
-        <li>Necessidade de um espaço flexível, capaz de crescer com o trabalho</li>
-      </ul>
-    </div>
-    
-    <div class="exercise-section">
-      <h4>Abordagem</h4>
-      <p style="font-family: var(--font-serif); margin-bottom: 1.25rem; line-height: 1.7;">
-        A solução passou por:
-      </p>
-      <ol class="approach-steps">
-        <li>Tratar o portefólio como um percurso, não como uma lista</li>
-        <li>Criar uma estrutura que permita coexistência entre áreas distintas</li>
-        <li>Usar contenção visual para não competir com o conteúdo</li>
-      </ol>
-    </div>
-    
+
     <div class="exercise-section">
       <h4>Resultado</h4>
-      
-      <!-- Live site embed -->
       <div class="live-site">
         <div class="live-site-header">
           <span class="live-site-label live-site-label--proposal">site live</span>
-          <a href="https://rupertviglione.github.io/goncalo-quirino" target="_blank" rel="noopener" class="live-site-link">visitar site →</a>
+          <a href="https://rupertviglione.github.io/goncalo-quirino" target="_blank" rel="noopener noreferrer" class="live-site-link">visitar site →</a>
         </div>
         <div class="live-site-frame-wrapper">
-          <iframe 
-            src="https://rupertviglione.github.io/goncalo-quirino" 
+          <iframe
+            src="https://rupertviglione.github.io/goncalo-quirino"
             class="live-site-frame"
             loading="lazy"
             title="Portefólio profissional">
@@ -319,47 +345,128 @@
         </div>
       </div>
     </div>
-    
-    <div class="exercise-section">
-      <div class="result-block">
-        <h4>O que se conseguiu</h4>
-        <ul class="result-list">
-          <li>Um site que aceita a diversidade como ponto de partida</li>
-          <li>Permite leitura transversal ou focada</li>
-          <li>Não força uma especialização que não existe</li>
-          <li>Espaço flexível que pode crescer com o trabalho</li>
-        </ul>
-      </div>
-    </div>
   </article>
-
-
 
   <!-- CLOSING NOTE -->
   <div class="closing-note">
     <p>
-      Se este método fizer sentido para o seu projecto,<br>
-      podemos conversar.
+      Tem um website, loja online ou aplicação à medida em mente?<br>
+      Respondemos com uma proposta inicial em menos de 24 horas úteis.
     </p>
-    <a href="/contacto/" class="cta contact-cta">fale connosco</a>
+    <a href="/contacto/" class="cta cta--primary contact-cta" data-open-contact>fale connosco</a>
   </div>
 
 </main>
 
 <footer class="site-footer">
-  <p><span class="status-dot"></span>– clara. <span data-year></span></p>
+  <p>– clara. <span data-year></span></p>
+  <div class="footer-direct" aria-label="Contacto directo">
+    <!-- CONFIRMAR E-MAIL DE CONTACTO -->
+    <a href="mailto:contacto@clarastudio.pt">contacto@clarastudio.pt</a>
+    <button type="button" class="copy-email-btn" data-copy-email="contacto@clarastudio.pt" aria-label="Copiar endereço de e-mail">copiar e-mail</button>
+    <!-- SUBSTITUIR WHATSAPP: inserir número real em formato internacional (ex. https://wa.me/351912345678) -->
+    <a href="https://wa.me/351XXXXXXXXX" target="_blank" rel="noopener noreferrer">WhatsApp directo</a>
+  </div>
   <nav class="footer-links" aria-label="Links do rodapé">
     <a href="/presenca-digital/">presença digital</a>
     <a href="/metodo/">método</a>
-    <a href="/contacto/">contacto</a>
-    <a href="mailto:contacto@clarastudio.pt">email</a>
+    <a href="/contacto/" data-open-contact>contacto</a>
   </nav>
 </footer>
+
+<!-- Contact Modal -->
+<div
+  id="contact-modal"
+  class="contact-modal"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="contact-modal-title"
+  aria-hidden="true">
+  <div class="contact-modal__overlay" data-contact-close></div>
+  <div class="contact-modal__dialog">
+    <header class="contact-modal__header">
+      <div>
+        <h2 id="contact-modal-title" class="contact-modal__title">Falar sobre um projecto</h2>
+        <p class="contact-modal__sla">Resposta e proposta inicial em menos de 24 horas úteis.</p>
+      </div>
+      <button type="button" class="contact-modal__close" data-contact-close aria-label="Fechar janela de contacto">fechar</button>
+    </header>
+
+    <form
+      action="https://formspree.io/f/mpqqazrl"
+      method="POST"
+      class="contact-form"
+      data-contact-form
+      novalidate>
+      <input type="hidden" name="_subject" value="Novo contacto — Clara Studio">
+      <input type="hidden" name="_language" value="pt">
+
+      <div class="letter">
+        <p class="greeting">Olá, <strong>– clara.</strong></p>
+
+        <div class="field field-message">
+          <label for="modal-mensagem">Mensagem sobre o projecto</label>
+          <p class="field-title" aria-hidden="true">escrevo-te porque</p>
+          <textarea
+            id="modal-mensagem"
+            name="mensagem"
+            rows="4"
+            required
+            placeholder="descreva brevemente o contexto, o objectivo ou o prazo do projecto."
+          ></textarea>
+        </div>
+
+        <div class="field field-email">
+          <label for="modal-email">Endereço de e-mail</label>
+          <p class="field-title" aria-hidden="true">podes responder para:</p>
+          <input
+            id="modal-email"
+            type="email"
+            name="email"
+            required
+            placeholder="email@empresa.pt"
+            autocomplete="email"
+          >
+        </div>
+
+        <div class="signature">
+          <label for="modal-nome">Nome (opcional)</label>
+          <p aria-hidden="true">até breve,</p>
+          <input
+            id="modal-nome"
+            type="text"
+            name="nome"
+            placeholder="nome e empresa (opcional)"
+            autocomplete="name"
+          >
+        </div>
+
+        <div class="contact-form__status" data-form-status role="status" aria-live="polite"></div>
+
+        <div class="actions">
+          <button type="submit" class="cta cta--primary">enviar pedido</button>
+        </div>
+      </div>
+    </form>
+
+    <div class="direct-contact">
+      <p class="direct-contact__label">Contacto directo sem formulário</p>
+      <div class="direct-contact__row">
+        <!-- CONFIRMAR E-MAIL DE CONTACTO -->
+        <a href="mailto:contacto@clarastudio.pt" class="direct-contact__link">contacto@clarastudio.pt</a>
+        <button type="button" class="copy-email-btn" data-copy-email="contacto@clarastudio.pt" aria-label="Copiar endereço de e-mail">copiar e-mail</button>
+        <!-- SUBSTITUIR WHATSAPP: inserir número real em formato internacional (ex. https://wa.me/351912345678) -->
+        <a href="https://wa.me/351XXXXXXXXX" target="_blank" rel="noopener noreferrer" class="direct-contact__link">WhatsApp directo →</a>
+      </div>
+    </div>
+  </div>
+</div>
 
 <!-- Image Modal -->
 <div class="image-modal" role="dialog" aria-modal="true" aria-label="Visualização expandida">
   <div class="image-modal__overlay" data-modal-close></div>
   <button
+    type="button"
     class="image-modal__close"
     data-modal-close
     aria-label="Fechar">
@@ -369,9 +476,8 @@
 </div>
 
 <!-- Theme Toggle -->
-<button class="theme-toggle" aria-label="Alternar tema">dark</button>
+<button type="button" class="theme-toggle" aria-label="Alternar tema">dark</button>
 
 <script src="/assets/app.js"></script>
-
 </body>
 </html>
