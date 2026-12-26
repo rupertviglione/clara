@@ -323,6 +323,9 @@
   const modal = document.querySelector('.image-modal');
   const modalContent = modal?.querySelector('.image-modal__content');
   let currentZoom = 1;
+  let maxZoom = 2.5;
+  let currentNaturalWidth = 0;
+  let currentNaturalHeight = 0;
   let lastModalTrigger = null;
   let isDragging = false;
   let startX = 0;
@@ -361,15 +364,40 @@
     modalContent.addEventListener('mouseleave', stopDragging);
   }
 
+  function updateModalControlsState() {
+    if (!modal) return;
+    const zoomInBtn = modal.querySelector('[data-zoom="in"]');
+    const zoomOutBtn = modal.querySelector('[data-zoom="out"]');
+    const metaEl = modal.querySelector('.image-modal__meta');
+
+    if (zoomInBtn) zoomInBtn.disabled = currentZoom >= maxZoom - 0.01;
+    if (zoomOutBtn) zoomOutBtn.disabled = currentZoom <= 0.75 + 0.01;
+
+    if (metaEl && currentNaturalWidth > 0 && currentNaturalHeight > 0) {
+      const dims = `${currentNaturalWidth} × ${currentNaturalHeight} px`;
+      const pct = `${Math.round(currentZoom * 100)}%`;
+      if (currentNaturalWidth <= 900) {
+        metaEl.textContent = `${dims} · resolução nativa (${pct})`;
+      } else if (currentNaturalHeight > currentNaturalWidth * 1.8) {
+        metaEl.textContent = `${dims} · deslocar para ver completo (${pct})`;
+      } else {
+        metaEl.textContent = `${dims} · ${pct}`;
+      }
+    }
+  }
+
   function applyZoom(img, zoomValue) {
-    currentZoom = zoomValue;
+    const clamped = Math.max(0.75, Math.min(maxZoom, zoomValue));
+    currentZoom = Number(clamped.toFixed(2));
     img.style.transform = `scale(${currentZoom})`;
     img.classList.toggle('zoomed', currentZoom > 1);
-    img.style.cursor = currentZoom > 1 ? 'zoom-out' : 'zoom-in';
+    img.style.cursor = currentZoom > 1 ? 'zoom-out' : (maxZoom > 1 ? 'zoom-in' : 'default');
     if (modalContent) {
-      modalContent.style.overflow = currentZoom > 1 ? 'auto' : 'hidden';
+      const isTall = modalContent.classList.contains('is-tall-scroll');
+      modalContent.style.overflow = currentZoom > 1 ? 'auto' : (isTall ? 'auto' : 'hidden');
       modalContent.style.cursor = currentZoom > 1 ? 'grab' : 'default';
     }
+    updateModalControlsState();
   }
 
   function createZoomControls() {
@@ -383,6 +411,7 @@
       <button type="button" data-zoom="in" aria-label="Ampliar">+</button>
       <button type="button" data-zoom="reset" aria-label="Repor ampliação">1:1</button>
       <button type="button" data-zoom="out" aria-label="Reduzir">−</button>
+      <span class="image-modal__meta" aria-live="polite">100%</span>
     `;
     modal.appendChild(controls);
 
@@ -393,9 +422,9 @@
       const img = modalContent.querySelector('img');
       if (!img) return;
 
-      if (action === 'in' && currentZoom < 3) {
+      if (action === 'in' && currentZoom < maxZoom) {
         applyZoom(img, currentZoom + 0.5);
-      } else if (action === 'out' && currentZoom > 0.5) {
+      } else if (action === 'out' && currentZoom > 0.75) {
         applyZoom(img, currentZoom - 0.5);
       } else if (action === 'reset') {
         applyZoom(img, 1);
@@ -403,16 +432,54 @@
     });
   }
 
+  function configureModalImageBounds(img) {
+    if (!modalContent) return;
+    const natW = img.naturalWidth || 0;
+    const natH = img.naturalHeight || 0;
+    currentNaturalWidth = natW;
+    currentNaturalHeight = natH;
+
+    const isTallPage = natW > 0 && natH > natW * 1.8;
+    modalContent.classList.toggle('is-tall-scroll', isTallPage);
+
+    if (natW > 0 && natH > 0) {
+      if (isTallPage) {
+        maxZoom = 1.5;
+        img.style.maxWidth = `min(100%, ${natW}px)`;
+        img.style.maxHeight = 'none';
+        modalContent.style.overflow = 'auto';
+        modalContent.scrollTop = 0;
+      } else if (natW <= 900) {
+        // Limit zoom on lower-resolution captures to preserve sharpness
+        maxZoom = 1.5;
+        img.style.maxWidth = `min(100%, ${natW}px)`;
+        img.style.maxHeight = `min(100%, ${natH}px)`;
+      } else {
+        maxZoom = 2.5;
+        img.style.maxWidth = `min(100%, ${natW}px)`;
+        img.style.maxHeight = `min(100%, ${natH}px)`;
+      }
+    } else {
+      maxZoom = 2;
+    }
+
+    applyZoom(img, 1);
+  }
+
   function openModal(html, hasZoom = false, trigger = document.activeElement) {
     if (!modal || !modalContent) return;
     lastModalTrigger = trigger instanceof HTMLElement ? trigger : document.activeElement;
     modalContent.innerHTML = html;
+    modalContent.classList.remove('is-tall-scroll');
     modalContent.style.overflow = 'hidden';
     modalContent.style.cursor = 'default';
     modal.classList.add('is-open');
     modal.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
     currentZoom = 1;
+    maxZoom = 2.5;
+    currentNaturalWidth = 0;
+    currentNaturalHeight = 0;
     isDragging = false;
     modal.querySelector('[data-modal-close]')?.focus();
 
@@ -420,9 +487,14 @@
       createZoomControls();
       const img = modalContent.querySelector('img');
       if (img) {
-        img.style.cursor = 'zoom-in';
+        if (img.complete && img.naturalWidth > 0) {
+          configureModalImageBounds(img);
+        } else {
+          img.addEventListener('load', () => configureModalImageBounds(img), { once: true });
+        }
         img.addEventListener('click', () => {
-          applyZoom(img, currentZoom === 1 ? 2 : 1);
+          const targetZoom = currentZoom === 1 ? Math.min(maxZoom, 1.5) : 1;
+          applyZoom(img, targetZoom);
         });
       }
     } else {
@@ -441,6 +513,9 @@
 
     isDragging = false;
     currentZoom = 1;
+    currentNaturalWidth = 0;
+    currentNaturalHeight = 0;
+    modalContent.classList.remove('is-tall-scroll');
     modalContent.style.overflow = 'hidden';
     modalContent.style.cursor = 'default';
 
@@ -590,4 +665,60 @@
       updateToggleText();
     }
   });
+
+  /* =========================================================
+     SUBTLE EDITORIAL REVEAL — Fail-safe, reduced-motion aware
+  ========================================================= */
+  const revealNodes = Array.from(document.querySelectorAll('[data-reveal]'));
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (revealNodes.length && !prefersReducedMotion && 'IntersectionObserver' in window) {
+    const pendingNodes = revealNodes.filter(el => el.getBoundingClientRect().top > window.innerHeight * 0.96);
+
+    if (pendingNodes.length) {
+      html.classList.add('js-reveal');
+      pendingNodes.forEach(el => el.classList.add('reveal-pending'));
+
+      const revealElement = el => {
+        el.classList.remove('reveal-pending');
+        el.classList.add('is-revealed');
+      };
+
+      const observer = new IntersectionObserver(
+        entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              revealElement(entry.target);
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.05, rootMargin: '0px 0px -32px 0px' }
+      );
+
+      pendingNodes.forEach(el => observer.observe(el));
+
+      // Safety fallback: reveal elements that pass above or near viewport on fast scroll / anchor jump
+      const revealVisibleFallback = () => {
+        pendingNodes.forEach(el => {
+          if (!el.classList.contains('reveal-pending')) return;
+          if (el.getBoundingClientRect().top <= window.innerHeight * 1.05) {
+            revealElement(el);
+            observer.unobserve(el);
+          }
+        });
+      };
+
+      window.addEventListener('scroll', revealVisibleFallback, { passive: true });
+      window.addEventListener('hashchange', revealVisibleFallback);
+      setTimeout(() => {
+        pendingNodes.forEach(el => {
+          if (el.classList.contains('reveal-pending') && el.getBoundingClientRect().top <= window.innerHeight * 1.1) {
+            revealElement(el);
+            observer.unobserve(el);
+          }
+        });
+      }, 900);
+    }
+  }
 })();
