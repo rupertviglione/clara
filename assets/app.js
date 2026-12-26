@@ -1,5 +1,5 @@
 /* =========================================================
-   CLARA — app.js
+   CLARA STUDIO — app.js
    Pure Vanilla JS · Accessible Modals · Conversion Helpers
 ========================================================= */
 
@@ -7,7 +7,7 @@
   'use strict';
 
   /* =========================================================
-     PURE VALIDATION HELPERS (exposed for unit testing)
+     PURE VALIDATION HELPERS (exported for unit testing)
   ========================================================= */
   const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -38,6 +38,28 @@
   if (typeof module !== 'undefined' && module.exports) {
     module.exports = { validateContactPayload };
     return;
+  }
+
+  const FOCUSABLE_SELECTOR =
+    'a[href], button:not([disabled]), textarea:not([disabled]), input:not([type="hidden"]):not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+  function trapFocusInContainer(container, event) {
+    if (event.key !== 'Tab') return;
+    const focusable = Array.from(container.querySelectorAll(FOCUSABLE_SELECTOR)).filter(
+      el => el.offsetParent !== null && !el.hasAttribute('aria-hidden')
+    );
+    if (!focusable.length) return;
+
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
   }
 
   /* =========================================================
@@ -83,9 +105,10 @@
   }
 
   /* =========================================================
-     CONTACT MODAL — Accessible dialog with focus return
+     CONTACT MODAL & /contacto/ INLINE FOCUS
   ========================================================= */
   const contactModal = document.getElementById('contact-modal');
+  const inlineContactForm = document.getElementById('contactForm');
   let lastContactTrigger = null;
 
   function openContactModal(trigger) {
@@ -96,7 +119,9 @@
     contactModal.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
 
-    const firstField = contactModal.querySelector('textarea, input:not([type="hidden"]), [data-contact-close]');
+    const firstField = contactModal.querySelector(
+      'textarea, input:not([type="hidden"]):not([name="_gotcha"]), [data-contact-close]'
+    );
     if (firstField) {
       firstField.focus();
     }
@@ -116,6 +141,20 @@
 
   document.querySelectorAll('[data-open-contact]').forEach(trigger => {
     trigger.addEventListener('click', e => {
+      const href = trigger.getAttribute('href') || '';
+      // On /contacto/, scroll smoothly to inline form and focus #mensagem instead of opening a duplicate modal
+      if (inlineContactForm && (href === '#contacto' || href === '#contactForm')) {
+        e.preventDefault();
+        closeMobileMenu();
+        const section = document.getElementById('contacto') || inlineContactForm;
+        section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        const messageField = document.getElementById('mensagem');
+        if (messageField) {
+          setTimeout(() => messageField.focus({ preventScroll: true }), 250);
+        }
+        return;
+      }
+
       if (contactModal) {
         e.preventDefault();
         openContactModal(trigger);
@@ -128,22 +167,9 @@
       el.addEventListener('click', closeContactModal);
     });
 
-    // Basic Tab focus trap inside open contact modal
     contactModal.addEventListener('keydown', e => {
-      if (e.key !== 'Tab' || !contactModal.classList.contains('is-open')) return;
-      const focusable = contactModal.querySelectorAll(
-        'a[href], button:not([disabled]), textarea:not([disabled]), input:not([type="hidden"]):not([disabled])'
-      );
-      if (!focusable.length) return;
-      const first = focusable[0];
-      const last = focusable[focusable.length - 1];
-
-      if (e.shiftKey && document.activeElement === first) {
-        e.preventDefault();
-        last.focus();
-      } else if (!e.shiftKey && document.activeElement === last) {
-        e.preventDefault();
-        first.focus();
+      if (contactModal.classList.contains('is-open')) {
+        trapFocusInContainer(contactModal, e);
       }
     });
   }
@@ -178,7 +204,7 @@
         return;
       }
 
-      const originalLabel = submitBtn ? submitBtn.textContent : 'enviar';
+      const originalLabel = submitBtn ? submitBtn.textContent : 'enviar pedido';
       if (submitBtn) {
         submitBtn.disabled = true;
         submitBtn.textContent = 'a enviar…';
@@ -275,34 +301,24 @@
   });
 
   /* =========================================================
-     LAZY LOAD VIDEOS — Play on hover instead of autoplay
+     STATIC MEDIA GRACEFUL FALLBACK (for upcoming screenshots)
   ========================================================= */
-  const videos = document.querySelectorAll('video.work-video');
+  document.querySelectorAll('[data-media-img]').forEach(img => {
+    const frame = img.closest('.media-frame');
+    if (!frame) return;
 
-  videos.forEach(video => {
-    video.addEventListener('mouseenter', () => {
-      video.play().catch(() => {});
-    });
+    const markFallback = () => {
+      frame.classList.add('is-fallback');
+    };
 
-    video.addEventListener('mouseleave', () => {
-      video.pause();
-    });
-
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting && 'ontouchstart' in window) {
-          video.play().catch(() => {});
-        } else if (!entry.isIntersecting) {
-          video.pause();
-        }
-      });
-    }, { threshold: 0.5 });
-
-    observer.observe(video);
+    img.addEventListener('error', markFallback);
+    if (img.complete && img.naturalWidth === 0) {
+      markFallback();
+    }
   });
 
   /* =========================================================
-     MEDIA / IMAGE MODAL WITH ZOOM
+     MEDIA / IMAGE MODAL WITH ZOOM — Leak-free single listeners
   ========================================================= */
   const modal = document.querySelector('.image-modal');
   const modalContent = modal?.querySelector('.image-modal__content');
@@ -314,8 +330,51 @@
   let scrollLeft = 0;
   let scrollTop = 0;
 
+  // Bind pan/drag listeners ONCE outside openModal() to prevent memory leaks
+  if (modalContent) {
+    modalContent.addEventListener('mousedown', e => {
+      if (currentZoom <= 1) return;
+      isDragging = true;
+      startX = e.pageX - modalContent.offsetLeft;
+      startY = e.pageY - modalContent.offsetTop;
+      scrollLeft = modalContent.scrollLeft;
+      scrollTop = modalContent.scrollTop;
+      modalContent.style.cursor = 'grabbing';
+    });
+
+    modalContent.addEventListener('mousemove', e => {
+      if (!isDragging || currentZoom <= 1) return;
+      e.preventDefault();
+      const x = e.pageX - modalContent.offsetLeft;
+      const y = e.pageY - modalContent.offsetTop;
+      modalContent.scrollLeft = scrollLeft - (x - startX) * 1.5;
+      modalContent.scrollTop = scrollTop - (y - startY) * 1.5;
+    });
+
+    const stopDragging = () => {
+      if (!isDragging) return;
+      isDragging = false;
+      modalContent.style.cursor = currentZoom > 1 ? 'grab' : 'default';
+    };
+
+    modalContent.addEventListener('mouseup', stopDragging);
+    modalContent.addEventListener('mouseleave', stopDragging);
+  }
+
+  function applyZoom(img, zoomValue) {
+    currentZoom = zoomValue;
+    img.style.transform = `scale(${currentZoom})`;
+    img.classList.toggle('zoomed', currentZoom > 1);
+    img.style.cursor = currentZoom > 1 ? 'zoom-out' : 'zoom-in';
+    if (modalContent) {
+      modalContent.style.overflow = currentZoom > 1 ? 'auto' : 'hidden';
+      modalContent.style.cursor = currentZoom > 1 ? 'grab' : 'default';
+    }
+  }
+
   function createZoomControls() {
-    const existingControls = document.querySelector('.image-modal__controls');
+    if (!modal || !modalContent) return;
+    const existingControls = modal.querySelector('.image-modal__controls');
     if (existingControls) existingControls.remove();
 
     const controls = document.createElement('div');
@@ -328,21 +387,19 @@
     modal.appendChild(controls);
 
     controls.addEventListener('click', e => {
-      const action = e.target.dataset.zoom;
+      const target = e.target;
+      if (!(target instanceof HTMLElement)) return;
+      const action = target.dataset.zoom;
       const img = modalContent.querySelector('img');
       if (!img) return;
 
       if (action === 'in' && currentZoom < 3) {
-        currentZoom += 0.5;
+        applyZoom(img, currentZoom + 0.5);
       } else if (action === 'out' && currentZoom > 0.5) {
-        currentZoom -= 0.5;
+        applyZoom(img, currentZoom - 0.5);
       } else if (action === 'reset') {
-        currentZoom = 1;
+        applyZoom(img, 1);
       }
-
-      img.style.transform = `scale(${currentZoom})`;
-      img.classList.toggle('zoomed', currentZoom > 1);
-      modalContent.style.overflow = currentZoom > 1 ? 'auto' : 'hidden';
     });
   }
 
@@ -350,9 +407,13 @@
     if (!modal || !modalContent) return;
     lastModalTrigger = trigger instanceof HTMLElement ? trigger : document.activeElement;
     modalContent.innerHTML = html;
+    modalContent.style.overflow = 'hidden';
+    modalContent.style.cursor = 'default';
     modal.classList.add('is-open');
+    modal.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
     currentZoom = 1;
+    isDragging = false;
     modal.querySelector('[data-modal-close]')?.focus();
 
     if (hasZoom) {
@@ -361,75 +422,48 @@
       if (img) {
         img.style.cursor = 'zoom-in';
         img.addEventListener('click', () => {
-          if (currentZoom === 1) {
-            currentZoom = 2;
-            img.style.transform = `scale(${currentZoom})`;
-            img.classList.add('zoomed');
-            img.style.cursor = 'zoom-out';
-            modalContent.style.overflow = 'auto';
-          } else {
-            currentZoom = 1;
-            img.style.transform = 'scale(1)';
-            img.classList.remove('zoomed');
-            img.style.cursor = 'zoom-in';
-            modalContent.style.overflow = 'hidden';
-          }
-        });
-
-        modalContent.addEventListener('mousedown', e => {
-          if (currentZoom > 1) {
-            isDragging = true;
-            startX = e.pageX - modalContent.offsetLeft;
-            startY = e.pageY - modalContent.offsetTop;
-            scrollLeft = modalContent.scrollLeft;
-            scrollTop = modalContent.scrollTop;
-            modalContent.style.cursor = 'grabbing';
-          }
-        });
-
-        modalContent.addEventListener('mousemove', e => {
-          if (!isDragging) return;
-          e.preventDefault();
-          const x = e.pageX - modalContent.offsetLeft;
-          const y = e.pageY - modalContent.offsetTop;
-          modalContent.scrollLeft = scrollLeft - (x - startX) * 1.5;
-          modalContent.scrollTop = scrollTop - (y - startY) * 1.5;
-        });
-
-        modalContent.addEventListener('mouseup', () => {
-          isDragging = false;
-          modalContent.style.cursor = currentZoom > 1 ? 'grab' : 'default';
-        });
-
-        modalContent.addEventListener('mouseleave', () => {
-          isDragging = false;
+          applyZoom(img, currentZoom === 1 ? 2 : 1);
         });
       }
     } else {
-      const existingControls = document.querySelector('.image-modal__controls');
+      const existingControls = modal.querySelector('.image-modal__controls');
       if (existingControls) existingControls.remove();
     }
   }
 
   function closeModal() {
-    if (!modal || !modalContent) return;
+    if (!modal || !modalContent || !modal.classList.contains('is-open')) return;
     modal.classList.remove('is-open');
+    modal.setAttribute('aria-hidden', 'true');
 
-    const video = modalContent.querySelector('video');
-    if (video) video.pause();
-
-    const existingControls = document.querySelector('.image-modal__controls');
+    const existingControls = modal.querySelector('.image-modal__controls');
     if (existingControls) existingControls.remove();
+
+    isDragging = false;
+    currentZoom = 1;
+    modalContent.style.overflow = 'hidden';
+    modalContent.style.cursor = 'default';
 
     setTimeout(() => {
       modalContent.innerHTML = '';
-      currentZoom = 1;
     }, 180);
 
     document.body.style.overflow = '';
     if (lastModalTrigger && typeof lastModalTrigger.focus === 'function') {
       lastModalTrigger.focus({ preventScroll: true });
     }
+  }
+
+  if (modal) {
+    modal.addEventListener('keydown', e => {
+      if (modal.classList.contains('is-open')) {
+        trapFocusInContainer(modal, e);
+      }
+    });
+
+    modal.querySelectorAll('[data-modal-close]').forEach(btn => {
+      btn.addEventListener('click', closeModal);
+    });
   }
 
   document.addEventListener('keydown', e => {
@@ -444,23 +478,17 @@
     }
   });
 
-  document.querySelectorAll('[data-modal-close]').forEach(btn => {
-    btn.addEventListener('click', closeModal);
-  });
-
-  modal?.querySelector('.image-modal__overlay')?.addEventListener('click', closeModal);
-
   document.querySelectorAll('[data-modal]').forEach(img => {
-    img.style.cursor = 'zoom-in';
-
     img.addEventListener('click', e => {
+      if (img.closest('.media-frame.is-fallback')) return;
       e.preventDefault();
       e.stopPropagation();
 
       const avif = img.dataset.fullAvif;
       const webp = img.dataset.fullWebp;
-      const jpg = img.dataset.fullJpg;
+      const jpg = img.dataset.fullJpg || img.getAttribute('src');
       const alt = img.alt || '';
+      if (!jpg) return;
 
       openModal(`
         <picture>
@@ -477,32 +505,16 @@
       e.preventDefault();
       e.stopPropagation();
 
-      openModal(`
-        <iframe
-          src="${link.dataset.modalHtml}"
-          style="width: 100%; height: 100%; border: none; background: #fff;"
-          loading="lazy">
-        </iframe>
-      `, false, link);
-    });
-  });
-
-  document.querySelectorAll('[data-video-modal]').forEach(video => {
-    video.addEventListener('click', e => {
-      e.preventDefault();
-      e.stopPropagation();
-
-      const src = video.dataset.videoSrc;
+      const src = link.dataset.modalHtml;
       if (!src) return;
 
       openModal(`
-        <video
+        <iframe
           src="${src}"
-          controls
-          autoplay
-          style="max-width: 100%; max-height: 100%;">
-        </video>
-      `, false, video);
+          title="${link.getAttribute('data-modal-title') || 'Pré-visualização interactiva'}"
+          loading="lazy">
+        </iframe>
+      `, false, link);
     });
   });
 
@@ -529,7 +541,7 @@
   });
 
   /* =========================================================
-     THEME TOGGLE — Dark/Light Mode
+     THEME TOGGLE — Modo claro / escuro
   ========================================================= */
   const themeToggle = document.querySelector('.theme-toggle');
   const html = document.documentElement;
@@ -548,7 +560,7 @@
   function updateToggleText() {
     const currentTheme = html.getAttribute('data-theme');
     if (themeToggle) {
-      themeToggle.textContent = currentTheme === 'dark' ? 'light' : 'dark';
+      themeToggle.textContent = currentTheme === 'dark' ? 'claro' : 'escuro';
     }
   }
   updateToggleText();

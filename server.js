@@ -81,6 +81,23 @@ const server = http.createServer((req, res) => {
       res.end();
       return;
     }
+
+    const notFoundPage = path.join(ROOT, '404.html');
+    if (fs.existsSync(notFoundPage) && fs.statSync(notFoundPage).isFile()) {
+      const stat404 = fs.statSync(notFoundPage);
+      res.writeHead(404, {
+        'Content-Type': 'text/html; charset=utf-8',
+        'Content-Length': stat404.size,
+        'Cache-Control': 'no-cache'
+      });
+      if (req.method === 'HEAD') {
+        res.end();
+      } else {
+        fs.createReadStream(notFoundPage).pipe(res);
+      }
+      return;
+    }
+
     res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
     res.end('Not Found');
     return;
