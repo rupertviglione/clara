@@ -1,5 +1,6 @@
-# robots.txt for Clara Studio
+# robots.txt for Clara
 User-agent: *
 Allow: /
+Disallow: /modelos/
 
 Sitemap: https://clarastudio.pt/sitemap.xml

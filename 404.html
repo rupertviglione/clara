@@ -57,6 +57,7 @@
       <li><a href="/presenca-digital/">presença digital</a></li>
       <li><a href="/metodo/">método</a></li>
       <li><a href="/trabalhos/">trabalhos</a></li>
+      <li><a href="https://diagnostico.clarastudio.pt" target="_blank" rel="noopener noreferrer">diagnóstico</a></li>
       <li><a href="/contacto/" class="nav-cta" data-open-contact>fale connosco</a></li>
     </ul>
   </nav>
@@ -64,7 +65,7 @@
 
 <main class="page page-404" id="main-content">
   <section class="hero" aria-labelledby="hero-title">
-    <p class="hero-kicker">Erro 404 · Clara</p>
+    <p class="hero-kicker">Erro 404 · <span class="clara-mark">-&nbsp;clara.</span></p>
     <h1 id="hero-title">Página não encontrada.</h1>
     <p class="subtitle">
       O endereço que tentou abrir não existe ou foi alterado. Pode regressar à página inicial ou explorar os trabalhos do estúdio.
@@ -117,7 +118,8 @@
       novalidate>
       <input type="hidden" name="_subject" value="Novo contacto — Clara">
       <input type="hidden" name="_language" value="pt">
-      <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="visually-hidden" aria-hidden="true">
+      <input type="hidden" name="_replyto" value="">
+      <input type="text" name="_gotcha" tabindex="-1" autocomplete="new-password" class="contact-honeypot" aria-hidden="true">
 
       <div class="letter">
         <p class="greeting">Olá, <strong>– clara.</strong></p>
@@ -174,6 +176,9 @@
         <button type="button" class="copy-email-btn" data-copy-email="contacto@clarastudio.pt" aria-label="Copiar endereço de e-mail">copiar e-mail</button>
         <a href="https://wa.me/351938556375" target="_blank" rel="noopener noreferrer" class="direct-contact__link">WhatsApp directo →</a>
       </div>
+      <p class="diagnostic-bridge diagnostic-bridge--modal">
+        Ainda não sabe o que priorizar? <a href="https://diagnostico.clarastudio.pt" target="_blank" rel="noopener noreferrer">Comece pelo diagnóstico gratuito →</a>
+      </p>
     </div>
   </div>
 </div>

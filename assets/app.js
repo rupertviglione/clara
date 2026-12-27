@@ -1,5 +1,5 @@
 /* =========================================================
-   CLARA STUDIO — app.js
+   CLARA — app.js
    Pure Vanilla JS · Accessible Modals · Conversion Helpers
 ========================================================= */
 
@@ -7,7 +7,7 @@
   'use strict';
 
   /* =========================================================
-     PURE VALIDATION HELPERS (exported for unit testing)
+     PURE VALIDATION & DIAGNOSTIC HELPERS (exported for unit testing)
   ========================================================= */
   const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -34,9 +34,54 @@
     return { valid: true, field: null, message: '' };
   }
 
-  // Export pure helper when loaded in Node test environment
+  function parseFormspreeError(status, body) {
+    const parts = [];
+    if (body && typeof body === 'object') {
+      if (typeof body.error === 'string' && body.error.trim()) {
+        parts.push(body.error.trim());
+      }
+      if (Array.isArray(body.errors)) {
+        body.errors.forEach(item => {
+          if (typeof item === 'string' && item.trim()) {
+            parts.push(item.trim());
+          } else if (item && typeof item === 'object') {
+            const msg = [item.field, item.message || item.code].filter(Boolean).join(': ');
+            if (msg) parts.push(msg);
+          }
+        });
+      }
+    } else if (typeof body === 'string' && body.trim()) {
+      parts.push(body.trim().slice(0, 200));
+    }
+
+    const detail = parts.join(' | ') || `HTTP ${status || 'desconhecido'}`;
+    const isRecaptchaBlock = status === 403 && /recaptcha/i.test(detail);
+
+    let userMessage =
+      'Não foi possível enviar através do formulário neste momento. Por favor, escreva directamente para contacto@clarastudio.pt ou via WhatsApp.';
+
+    if (status === 422) {
+      userMessage =
+        'Por favor, verifique o endereço de e-mail e os dados preenchidos antes de tentar novamente — ou escreva directamente para contacto@clarastudio.pt.';
+    } else if (status === 429) {
+      userMessage =
+        'Demasiadas tentativas seguidas. Aguarde um momento ou escreva directamente para contacto@clarastudio.pt ou via WhatsApp.';
+    } else if (isRecaptchaBlock || status === 404 || status === 403) {
+      userMessage =
+        'O envio automático do formulário está temporariamente indisponível. Por favor, escreva directamente para contacto@clarastudio.pt ou via WhatsApp.';
+    }
+
+    return {
+      status,
+      detail,
+      isRecaptchaBlock,
+      userMessage
+    };
+  }
+
+  // Export pure helpers when loaded in Node test environment
   if (typeof module !== 'undefined' && module.exports) {
-    module.exports = { validateContactPayload };
+    module.exports = { validateContactPayload, parseFormspreeError };
     return;
   }
 
@@ -175,11 +220,12 @@
   }
 
   /* =========================================================
-     CONTACT FORM — Validation + Progressive Enhancement
+     CONTACT FORM — Validation + Formspree AJAX + Diagnostics
   ========================================================= */
   document.querySelectorAll('form[data-contact-form]').forEach(form => {
     const statusEl = form.querySelector('[data-form-status]');
     const submitBtn = form.querySelector('button[type="submit"]');
+    let isSubmitting = false;
 
     function setStatus(type, text) {
       if (!statusEl) return;
@@ -189,13 +235,19 @@
 
     form.addEventListener('submit', async e => {
       e.preventDefault();
+      if (isSubmitting) return;
 
       const mensagemInput = form.querySelector('[name="mensagem"]');
       const emailInput = form.querySelector('[name="email"]');
-      const validation = validateContactPayload({
-        mensagem: mensagemInput?.value,
-        email: emailInput?.value
-      });
+      const nomeInput = form.querySelector('[name="nome"]');
+      const replyToInput = form.querySelector('[name="_replyto"]');
+      const gotchaInput = form.querySelector('[name="_gotcha"]');
+
+      const mensagem = String(mensagemInput?.value ?? '').trim();
+      const email = String(emailInput?.value ?? '').trim();
+      const nome = String(nomeInput?.value ?? '').trim();
+
+      const validation = validateContactPayload({ mensagem, email });
 
       if (!validation.valid) {
         setStatus('error', validation.message);
@@ -204,37 +256,90 @@
         return;
       }
 
-      const originalLabel = submitBtn ? submitBtn.textContent : 'enviar pedido';
+      // Sync _replyto and ensure browser autofill on honeypot never silently drops human submissions
+      if (replyToInput) replyToInput.value = email;
+      if (gotchaInput && gotchaInput.value) {
+        gotchaInput.value = '';
+      }
+
+      const formData = new FormData(form);
+      formData.set('mensagem', mensagem);
+      formData.set('email', email);
+      formData.set('_replyto', email);
+      if (nome) {
+        formData.set('nome', nome);
+      } else {
+        formData.delete('nome');
+      }
+      formData.set('_gotcha', '');
+      formData.set('pagina', window.location.pathname || '/');
+
+      const originalLabel = submitBtn ? submitBtn.textContent.trim() : 'enviar pedido';
+      isSubmitting = true;
       if (submitBtn) {
         submitBtn.disabled = true;
         submitBtn.textContent = 'a enviar…';
       }
 
+      const controller = typeof AbortController === 'function' ? new AbortController() : null;
+      const timeoutId = controller ? setTimeout(() => controller.abort(), 15000) : null;
+
       try {
         const response = await fetch(form.action, {
           method: 'POST',
-          body: new FormData(form),
-          headers: { Accept: 'application/json' }
+          body: formData,
+          headers: { Accept: 'application/json' },
+          signal: controller ? controller.signal : undefined
         });
+
+        let payload = null;
+        const contentType = response.headers.get('content-type') || '';
+        if (contentType.includes('application/json')) {
+          payload = await response.json().catch(() => null);
+        } else {
+          const textBody = await response.text().catch(() => '');
+          if (textBody) {
+            try {
+              payload = JSON.parse(textBody);
+            } catch (_parseErr) {
+              payload = textBody;
+            }
+          }
+        }
 
         if (response.ok) {
           form.reset();
+          if (replyToInput) replyToInput.value = '';
           setStatus(
             'success',
             'Mensagem recebida. Responderemos com uma proposta inicial em menos de 24 horas úteis.'
           );
         } else {
-          setStatus(
-            'error',
-            'Não foi possível enviar através do formulário. Pode escrever directamente para contacto@clarastudio.pt.'
-          );
+          const parsedError = parseFormspreeError(response.status, payload);
+          console.error('[Clara Contact Form] Erro Formspree:', {
+            status: response.status,
+            endpoint: form.action,
+            detail: parsedError.detail,
+            raw: payload
+          });
+          setStatus('error', parsedError.userMessage);
         }
-      } catch (_err) {
+      } catch (err) {
+        const isTimeout = err && err.name === 'AbortError';
+        console.error('[Clara Contact Form] Falha de ligação ao enviar:', {
+          endpoint: form.action,
+          timeout: Boolean(isTimeout),
+          error: err
+        });
         setStatus(
           'error',
-          'Falha de ligação ao enviar. Escreva directamente para contacto@clarastudio.pt ou via WhatsApp.'
+          isTimeout
+            ? 'O envio demorou demasiado tempo. Por favor, escreva directamente para contacto@clarastudio.pt ou via WhatsApp.'
+            : 'Falha de ligação ao enviar. Por favor, escreva directamente para contacto@clarastudio.pt ou via WhatsApp.'
         );
       } finally {
+        if (timeoutId) clearTimeout(timeoutId);
+        isSubmitting = false;
         if (submitBtn) {
           submitBtn.disabled = false;
           submitBtn.textContent = originalLabel;
@@ -636,7 +741,23 @@
   const themeToggle = document.querySelector('.theme-toggle');
   const html = document.documentElement;
 
-  const savedTheme = localStorage.getItem('clara-theme');
+  function readSavedTheme() {
+    try {
+      return localStorage.getItem('clara-theme');
+    } catch (_err) {
+      return null;
+    }
+  }
+
+  function writeSavedTheme(theme) {
+    try {
+      localStorage.setItem('clara-theme', theme);
+    } catch (_err) {
+      // Ignore storage restrictions
+    }
+  }
+
+  const savedTheme = readSavedTheme();
   const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
 
   if (savedTheme === 'dark') {
@@ -665,13 +786,13 @@
       } else {
         html.setAttribute('data-theme', 'dark');
       }
-      localStorage.setItem('clara-theme', newTheme);
+      writeSavedTheme(newTheme);
       updateToggleText();
     });
   }
 
   window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', e => {
-    if (!localStorage.getItem('clara-theme')) {
+    if (!readSavedTheme()) {
       if (e.matches) {
         html.setAttribute('data-theme', 'dark');
       } else {
