@@ -2,23 +2,24 @@
 <html lang="pt-PT">
 <head>
   <meta charset="utf-8">
-  <title>404 – Página não encontrada | Clara Studio</title>
+  <title>404 – Página não encontrada | Clara</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
   <!-- SEO Meta Tags -->
-  <meta name="description" content="A página que procura não existe ou foi movida. Regresse à página inicial do Clara Studio.">
+  <meta name="description" content="A página que procura não existe ou foi movida. Regresse à página inicial da Clara.">
   <meta name="robots" content="noindex, follow">
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
-  <meta property="og:title" content="404 — Clara Studio">
+  <meta property="og:title" content="404 — Clara">
   <meta property="og:description" content="A página que procura não existe ou foi movida.">
   <meta property="og:image" content="https://clarastudio.pt/assets/media/og-image.jpg">
   <meta property="og:locale" content="pt_PT">
+  <meta property="og:site_name" content="Clara">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="404 — Clara Studio">
+  <meta name="twitter:title" content="404 — Clara">
   <meta name="twitter:description" content="A página que procura não existe ou foi movida.">
   <meta name="twitter:image" content="https://clarastudio.pt/assets/media/og-image.jpg">
 
@@ -41,7 +42,7 @@
 
 <header class="site-header">
   <nav class="nav" aria-label="Navegação principal">
-    <a href="/" class="logo" aria-label="Clara Studio — página inicial">– clara.</a>
+    <a href="/" class="logo" aria-label="Clara — página inicial">– clara.</a>
     <button
       type="button"
       class="menu-toggle"
@@ -56,6 +57,7 @@
       <li><a href="/presenca-digital/">presença digital</a></li>
       <li><a href="/metodo/">método</a></li>
       <li><a href="/trabalhos/">trabalhos</a></li>
+      <li><a href="https://diagnostico.clarastudio.pt" target="_blank" rel="noopener noreferrer">diagnóstico</a></li>
       <li><a href="/contacto/" class="nav-cta" data-open-contact>fale connosco</a></li>
     </ul>
   </nav>
@@ -63,7 +65,7 @@
 
 <main class="page page-404" id="main-content">
   <section class="hero" aria-labelledby="hero-title">
-    <p class="hero-kicker">Erro 404 · Clara Studio</p>
+    <p class="hero-kicker">Erro 404 · <span class="clara-mark">-&nbsp;clara.</span></p>
     <h1 id="hero-title">Página não encontrada.</h1>
     <p class="subtitle">
       O endereço que tentou abrir não existe ou foi alterado. Pode regressar à página inicial ou explorar os trabalhos do estúdio.
@@ -114,9 +116,10 @@
       class="contact-form"
       data-contact-form
       novalidate>
-      <input type="hidden" name="_subject" value="Novo contacto — Clara Studio">
+      <input type="hidden" name="_subject" value="Novo contacto — Clara">
       <input type="hidden" name="_language" value="pt">
-      <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="visually-hidden" aria-hidden="true">
+      <input type="hidden" name="_replyto" value="">
+      <input type="text" name="_gotcha" tabindex="-1" autocomplete="new-password" class="contact-honeypot" aria-hidden="true">
 
       <div class="letter">
         <p class="greeting">Olá, <strong>– clara.</strong></p>
@@ -173,6 +176,9 @@
         <button type="button" class="copy-email-btn" data-copy-email="contacto@clarastudio.pt" aria-label="Copiar endereço de e-mail">copiar e-mail</button>
         <a href="https://wa.me/351938556375" target="_blank" rel="noopener noreferrer" class="direct-contact__link">WhatsApp directo →</a>
       </div>
+      <p class="diagnostic-bridge diagnostic-bridge--modal">
+        Ainda não sabe o que priorizar? <a href="https://diagnostico.clarastudio.pt" target="_blank" rel="noopener noreferrer">Comece pelo diagnóstico gratuito →</a>
+      </p>
     </div>
   </div>
 </div>

@@ -1,0 +1,584 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <title>Modelos Operacionais | Clara</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="googlebot" content="noindex, nofollow">
+  <meta name="description" content="Área interna de modelos operacionais da Clara: proposta comercial, briefing de projecto e checklist de lançamento.">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23000'/%3E%3Ctext x='50' y='68' text-anchor='middle' font-size='64' fill='%23fff' font-family='monospace' font-weight='400'%3Ec%3C/text%3E%3C/svg%3E">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+
+  <meta name="theme-color" content="#ffffff">
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+
+<body class="modelos-body">
+
+<!-- Barra de controlo interna (oculta na impressão) -->
+<header class="kit-topbar no-print" aria-label="Ferramentas internas">
+  <div class="kit-topbar__inner">
+    <div class="kit-topbar__row">
+      <div class="kit-brand">
+        <a href="/" class="kit-brand__logo" aria-label="Voltar à página inicial da Clara">– clara.</a>
+        <span class="kit-brand__tag">Kit operacional interno</span>
+        <span id="kit-save-status" class="kit-save-status" role="status" aria-live="polite">Rascunho local pronto</span>
+      </div>
+
+      <div class="kit-actions">
+        <button type="button" id="btn-save-draft" class="kit-btn">Guardar rascunho</button>
+        <button type="button" id="btn-print-pdf" class="kit-btn kit-btn--primary">Exportar PDF (A4)</button>
+        <button type="button" id="btn-reset-model" class="kit-btn kit-btn--ghost">Repor modelo</button>
+      </div>
+    </div>
+
+    <div id="kit-reset-confirm" class="kit-confirm no-print" role="alertdialog" aria-labelledby="kit-confirm-label" hidden>
+      <p id="kit-confirm-label" class="kit-confirm__text">Repor este separador para o modelo base? Os dados actuais deste separador serão substituídos.</p>
+      <div class="kit-confirm__actions">
+        <button type="button" id="btn-confirm-reset" class="kit-btn kit-btn--primary kit-btn--sm">Confirmar reposição</button>
+        <button type="button" id="btn-cancel-reset" class="kit-btn kit-btn--sm">Cancelar</button>
+      </div>
+    </div>
+
+    <div class="kit-topbar__row">
+      <div class="kit-tabs" role="tablist" aria-label="Modelos disponíveis">
+        <button
+          type="button"
+          id="tab-proposta"
+          class="kit-tab is-active"
+          role="tab"
+          aria-selected="true"
+          aria-controls="panel-proposta"
+          data-kit-tab="proposta">
+          01 · Proposta &amp; Orçamento
+        </button>
+        <button
+          type="button"
+          id="tab-briefing"
+          class="kit-tab"
+          role="tab"
+          aria-selected="false"
+          aria-controls="panel-briefing"
+          data-kit-tab="briefing">
+          02 · Briefing &amp; Diagnóstico
+        </button>
+        <button
+          type="button"
+          id="tab-checklist"
+          class="kit-tab"
+          role="tab"
+          aria-selected="false"
+          aria-controls="panel-checklist"
+          data-kit-tab="checklist">
+          03 · Checklist de Entrega
+        </button>
+      </div>
+      <p class="kit-notice">Dados guardados apenas neste dispositivo (localStorage) · sem envio externo.</p>
+    </div>
+  </div>
+</header>
+
+<main class="kit-workspace" id="main-content">
+
+  <!-- =========================================================
+       SEPARADOR 01 — PROPOSTA COMERCIAL & ORÇAMENTO
+  ========================================================= -->
+  <section
+    id="panel-proposta"
+    class="kit-panel is-active"
+    role="tabpanel"
+    aria-labelledby="tab-proposta">
+
+    <div class="kit-presets no-print" role="group" aria-label="Pré-preenchimento rápido da proposta">
+      <span class="kit-presets__label">Pré-preencher:</span>
+      <button type="button" class="kit-preset-btn is-selected" data-preset="website">Website</button>
+      <button type="button" class="kit-preset-btn" data-preset="ecommerce">Loja Online + Backoffice</button>
+      <button type="button" class="kit-preset-btn" data-preset="ai">Aplicação / Automação IA</button>
+      <button type="button" class="kit-preset-btn" data-preset="clear">Limpar</button>
+    </div>
+
+    <article class="a4-sheet" aria-label="Documento de Proposta Comercial e Orçamento">
+      <header class="doc-header">
+        <div class="doc-brand">
+          <p class="doc-brand__mark">– clara.</p>
+          <p class="doc-brand__sub">Design &amp; Engenharia Web · Portugal</p>
+        </div>
+
+        <div class="doc-header__meta">
+          <p class="doc-type">Proposta Comercial &amp; Orçamento</p>
+          <div class="doc-meta-list">
+            <div class="doc-meta-row">
+              <label for="prop-ref">Ref.</label>
+              <input id="prop-ref" type="text" class="doc-meta-input" data-field="prop.ref" value="">
+            </div>
+            <div class="doc-meta-row">
+              <label for="prop-date">Data</label>
+              <input id="prop-date" type="text" class="doc-meta-input" data-field="prop.date" value="">
+            </div>
+            <div class="doc-meta-row">
+              <label for="prop-validity">Validade</label>
+              <input id="prop-validity" type="text" class="doc-meta-input" data-field="prop.validity" value="15 dias">
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <section class="doc-client-grid" aria-label="Dados do cliente">
+        <div class="doc-field">
+          <label class="doc-field__label" for="prop-client-company">Cliente / Organização</label>
+          <input id="prop-client-company" type="text" class="doc-input" data-field="prop.clientCompany" placeholder="Nome da empresa ou marca">
+        </div>
+        <div class="doc-field">
+          <label class="doc-field__label" for="prop-client-name">Interlocutor</label>
+          <input id="prop-client-name" type="text" class="doc-input" data-field="prop.clientName" placeholder="Nome e cargo">
+        </div>
+        <div class="doc-field">
+          <label class="doc-field__label" for="prop-client-contact">Contacto (E-mail / Telefone)</label>
+          <input id="prop-client-contact" type="text" class="doc-input doc-input--mono" data-field="prop.clientContact" placeholder="cliente@empresa.pt">
+        </div>
+        <div class="doc-field">
+          <label class="doc-field__label" for="prop-project-title">Projecto</label>
+          <input id="prop-project-title" type="text" class="doc-input" data-field="prop.projectTitle" placeholder="Designação do projecto">
+        </div>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section__title">01 · Contexto &amp; Objectivo</h2>
+        <textarea
+          id="prop-context"
+          class="doc-textarea"
+          data-field="prop.context"
+          data-mirror="mirror-prop-context"
+          rows="3"
+          aria-label="Contexto e Objectivo"></textarea>
+        <div id="mirror-prop-context" class="print-mirror" aria-hidden="true"></div>
+      </section>
+
+      <section class="doc-section doc-section--allow-break">
+        <h2 class="doc-section__title">02 · Âmbito &amp; Entregáveis</h2>
+        <textarea
+          id="prop-scope"
+          class="doc-textarea"
+          data-field="prop.scope"
+          data-mirror="mirror-prop-scope"
+          rows="6"
+          aria-label="Âmbito e Entregáveis"></textarea>
+        <div id="mirror-prop-scope" class="print-mirror" aria-hidden="true"></div>
+      </section>
+
+      <section class="doc-section doc-section--allow-break">
+        <h2 class="doc-section__title">03 · Investimento &amp; Condições</h2>
+
+        <div class="budget-table-wrap">
+          <table class="budget-table" aria-label="Tabela de investimento">
+            <thead>
+              <tr>
+                <th>Descrição</th>
+                <th class="num">Qtd.</th>
+                <th class="num">Valor unit. (€)</th>
+                <th class="num">Subtotal (€)</th>
+                <th class="budget-col-action no-print"><span class="visually-hidden">Acção</span></th>
+              </tr>
+            </thead>
+            <tbody id="budget-rows"></tbody>
+          </table>
+        </div>
+
+        <div class="budget-controls no-print">
+          <button type="button" id="btn-add-row" class="kit-btn kit-btn--sm">+ Adicionar linha</button>
+        </div>
+
+        <div class="budget-summary">
+          <div class="budget-total-row">
+            <span class="budget-total-label">Total do projecto</span>
+            <strong id="budget-total" class="budget-total-value">950,00 €</strong>
+          </div>
+          <input
+            id="prop-tax-note"
+            type="text"
+            class="budget-tax-input"
+            data-field="prop.taxNote"
+            aria-label="Nota de IVA"
+            value="Valores em euros. Isento de IVA ao abrigo do art.º 53.º do CIVA (ou acresce IVA à taxa legal em vigor).">
+        </div>
+
+        <div class="budget-conditions">
+          <div class="budget-toggles no-print">
+            <label class="budget-toggle-row">
+              <input id="prop-split-5050" type="checkbox" checked>
+              <span>Pagamento estruturado em 50% adjudicação / 50% entrega final</span>
+            </label>
+
+            <div id="prop-custom-payment-wrap" hidden>
+              <label class="doc-field__label" for="prop-payment-custom">Condições de pagamento personalizadas</label>
+              <input
+                id="prop-payment-custom"
+                type="text"
+                class="doc-input"
+                data-field="prop.paymentCustom"
+                placeholder="Ex.: 40% adjudicação · 30% validação · 30% entrega">
+            </div>
+
+            <label class="budget-toggle-row">
+              <input id="prop-include-retainer" type="checkbox" checked>
+              <span>Incluir acompanhamento mensal opcional</span>
+            </label>
+
+            <div id="prop-retainer-fields" class="budget-retainer-fields">
+              <label class="doc-field__label" for="prop-retainer-amount">Valor mensal (€)</label>
+              <input
+                id="prop-retainer-amount"
+                type="number"
+                min="0"
+                step="5"
+                class="budget-num-input"
+                value="75">
+              <label class="doc-field__label" for="prop-retainer-desc">Âmbito</label>
+              <input
+                id="prop-retainer-desc"
+                type="text"
+                class="doc-input budget-retainer-desc"
+                value="Alojamento, segurança, backups e pequenas actualizações">
+            </div>
+          </div>
+
+          <div class="budget-conditions-box">
+            <p class="budget-condition-line">
+              <strong>Pagamento:</strong>
+              <span id="prop-payment-summary">50% na adjudicação (475,00 €) · 50% na entrega final (475,00 €).</span>
+            </p>
+            <p id="prop-retainer-summary-row" class="budget-condition-line">
+              <strong>Acompanhamento mensal (opcional):</strong>
+              <span id="prop-retainer-summary">75,00 € / mês (sem fidelização) — Alojamento, segurança, backups e pequenas actualizações.</span>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section__title">04 · Prazos, Validade &amp; Aprovação</h2>
+        <div class="doc-field doc-field--spaced">
+          <label class="doc-field__label" for="prop-timeline">Prazo estimado</label>
+          <input id="prop-timeline" type="text" class="doc-input" data-field="prop.timeline" value="">
+        </div>
+        <textarea
+          id="prop-notes"
+          class="doc-textarea"
+          data-field="prop.notes"
+          data-mirror="mirror-prop-notes"
+          rows="3"
+          aria-label="Validade e notas finais"></textarea>
+        <div id="mirror-prop-notes" class="print-mirror" aria-hidden="true"></div>
+      </section>
+
+      <footer class="doc-footer">
+        <div><strong>– clara.</strong> · Design &amp; Engenharia Web</div>
+        <div>contacto@clarastudio.pt · clarastudio.pt · +351 938 556 375</div>
+      </footer>
+    </article>
+  </section>
+
+  <!-- =========================================================
+       SEPARADOR 02 — BRIEFING & DIAGNÓSTICO DE PROJECTO
+  ========================================================= -->
+  <section
+    id="panel-briefing"
+    class="kit-panel"
+    role="tabpanel"
+    aria-labelledby="tab-briefing"
+    hidden>
+
+    <article class="a4-sheet" aria-label="Guião de Briefing e Diagnóstico de Projecto">
+      <header class="doc-header">
+        <div class="doc-brand">
+          <p class="doc-brand__mark">– clara.</p>
+          <p class="doc-brand__sub">Diagnóstico Inicial · Chamada de Alinhamento</p>
+        </div>
+
+        <div class="doc-header__meta">
+          <p class="doc-type">Briefing &amp; Diagnóstico de Projecto</p>
+          <div class="doc-meta-list">
+            <div class="doc-meta-row">
+              <label for="brief-date">Data</label>
+              <input id="brief-date" type="text" class="doc-meta-input" data-field="brief.date" value="">
+            </div>
+            <div class="doc-meta-row">
+              <label for="brief-channel">Canal</label>
+              <input id="brief-channel" type="text" class="doc-meta-input" data-field="brief.channel" value="Chamada / Reunião">
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <section class="doc-client-grid" aria-label="Identificação do projecto">
+        <div class="doc-field">
+          <label class="doc-field__label" for="brief-company">Empresa / Organização</label>
+          <input id="brief-company" type="text" class="doc-input" data-field="brief.company" placeholder="Nome da organização">
+        </div>
+        <div class="doc-field">
+          <label class="doc-field__label" for="brief-person">Interlocutor</label>
+          <input id="brief-person" type="text" class="doc-input" data-field="brief.person" placeholder="Nome e função">
+        </div>
+        <div class="doc-field">
+          <label class="doc-field__label" for="brief-contact">E-mail / Telefone</label>
+          <input id="brief-contact" type="text" class="doc-input doc-input--mono" data-field="brief.contact" placeholder="contacto@empresa.pt">
+        </div>
+        <div class="doc-field">
+          <label class="doc-field__label" for="brief-url">Website actual (se existir)</label>
+          <input id="brief-url" type="text" class="doc-input doc-input--mono" data-field="brief.url" placeholder="https://...">
+        </div>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section__title">01 · Negócio &amp; Contexto Actual</h2>
+        <textarea
+          id="brief-business"
+          class="doc-textarea"
+          data-field="brief.business"
+          data-mirror="mirror-brief-business"
+          rows="3"
+          placeholder="O que faz a organização, quais os serviços ou produtos prioritários e qual o momento actual."></textarea>
+        <div id="mirror-brief-business" class="print-mirror" aria-hidden="true"></div>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section__title">02 · Problema Principal &amp; Objectivo</h2>
+        <textarea
+          id="brief-problem"
+          class="doc-textarea"
+          data-field="brief.problem"
+          data-mirror="mirror-brief-problem"
+          rows="3"
+          placeholder="O que não funciona hoje? Que resultado concreto define o sucesso deste projecto (pedidos de orçamento, vendas, eficiência interna)?"></textarea>
+        <div id="mirror-brief-problem" class="print-mirror" aria-hidden="true"></div>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section__title">03 · Público-Alvo &amp; Decisores</h2>
+        <textarea
+          id="brief-audience"
+          class="doc-textarea"
+          data-field="brief.audience"
+          data-mirror="mirror-brief-audience"
+          rows="3"
+          placeholder="Quem visita o site ou usa a aplicação? Que dúvidas ou objecções precisa de esclarecer nos primeiros segundos?"></textarea>
+        <div id="mirror-brief-audience" class="print-mirror" aria-hidden="true"></div>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section__title">04 · Referências &amp; Tom Editorial</h2>
+        <textarea
+          id="brief-references"
+          class="doc-textarea"
+          data-field="brief.references"
+          data-mirror="mirror-brief-references"
+          rows="3"
+          placeholder="Websites, marcas ou experiências de referência (e o que evitar). Existe identidade visual ou fotografia pronta?"></textarea>
+        <div id="mirror-brief-references" class="print-mirror" aria-hidden="true"></div>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section__title">05 · Funcionalidades Obrigatórias &amp; Integrações</h2>
+        <textarea
+          id="brief-features"
+          class="doc-textarea"
+          data-field="brief.features"
+          data-mirror="mirror-brief-features"
+          rows="4"
+          placeholder="Idiomas, formulários, catálogo/variantes, pagamentos (Stripe/MB WAY), backoffice privado, integrações de API, automações com IA."></textarea>
+        <div id="mirror-brief-features" class="print-mirror" aria-hidden="true"></div>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section__title">06 · Prazo Desejado &amp; Orçamento Estimado</h2>
+        <textarea
+          id="brief-budget-time"
+          class="doc-textarea"
+          data-field="brief.budgetTime"
+          data-mirror="mirror-brief-budget-time"
+          rows="3"
+          placeholder="Data-alvo de lançamento, margem de investimento prevista e quem assegura conteúdos/aprovações do lado do cliente."></textarea>
+        <div id="mirror-brief-budget-time" class="print-mirror" aria-hidden="true"></div>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section__title">07 · Próximos Passos &amp; Acções</h2>
+        <textarea
+          id="brief-next-steps"
+          class="doc-textarea"
+          data-field="brief.nextSteps"
+          data-mirror="mirror-brief-next-steps"
+          rows="3"
+          placeholder="Envio de proposta escrita em menos de 24 horas úteis; materiais pendentes a receber do cliente."></textarea>
+        <div id="mirror-brief-next-steps" class="print-mirror" aria-hidden="true"></div>
+      </section>
+
+      <footer class="doc-footer">
+        <div><strong>– clara.</strong> · Briefing &amp; Diagnóstico</div>
+        <div>contacto@clarastudio.pt · clarastudio.pt</div>
+      </footer>
+    </article>
+  </section>
+
+  <!-- =========================================================
+       SEPARADOR 03 — CHECKLIST DE ENTREGA & LANÇAMENTO
+  ========================================================= -->
+  <section
+    id="panel-checklist"
+    class="kit-panel"
+    role="tabpanel"
+    aria-labelledby="tab-checklist"
+    hidden>
+
+    <article class="a4-sheet" aria-label="Checklist de Entrega e Lançamento">
+      <header class="doc-header">
+        <div class="doc-brand">
+          <p class="doc-brand__mark">– clara.</p>
+          <p class="doc-brand__sub">Controlo Técnico &amp; Comercial de Entrega</p>
+        </div>
+
+        <div class="doc-header__meta">
+          <p class="doc-type">Checklist de Entrega &amp; Lançamento</p>
+          <div class="doc-meta-list">
+            <div class="doc-meta-row">
+              <label for="check-date">Data</label>
+              <input id="check-date" type="text" class="doc-meta-input" data-field="check.date" value="">
+            </div>
+            <div class="doc-meta-row">
+              <span id="check-progress" class="checklist-progress">0 / 14 concluídos</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <section class="doc-client-grid" aria-label="Metadados da entrega">
+        <div class="doc-field">
+          <label class="doc-field__label" for="check-project">Projecto / Cliente</label>
+          <input id="check-project" type="text" class="doc-input" data-field="check.project" placeholder="Nome do cliente e projecto">
+        </div>
+        <div class="doc-field">
+          <label class="doc-field__label" for="check-domain">Domínio em produção</label>
+          <input id="check-domain" type="text" class="doc-input doc-input--mono" data-field="check.domain" placeholder="https://dominio.pt">
+        </div>
+        <div class="doc-field">
+          <label class="doc-field__label" for="check-owner">Responsável do cliente</label>
+          <input id="check-owner" type="text" class="doc-input" data-field="check.owner" placeholder="Nome do responsável">
+        </div>
+        <div class="doc-field">
+          <label class="doc-field__label" for="check-launch-date">Data de entrada em produção</label>
+          <input id="check-launch-date" type="text" class="doc-input doc-input--mono" data-field="check.launchDate" placeholder="DD/MM/AAAA">
+        </div>
+      </section>
+
+      <section class="checklist-group">
+        <h2 class="doc-section__title">01 · Domínio, DNS &amp; Segurança</h2>
+        <ul class="checklist-list">
+          <li class="checklist-item">
+            <input id="chk-dns" type="checkbox" data-check="dns">
+            <label for="chk-dns">Registos DNS (A / CNAME / www) configurados e propagados para o domínio final.</label>
+          </li>
+          <li class="checklist-item">
+            <input id="chk-https" type="checkbox" data-check="https">
+            <label for="chk-https">Certificado HTTPS / SSL activo e redireccionamento automático HTTP → HTTPS validado.</label>
+          </li>
+          <li class="checklist-item">
+            <input id="chk-headers" type="checkbox" data-check="headers">
+            <label for="chk-headers">Variáveis de ambiente, permissões privadas e página 404 personalizada verificadas.</label>
+          </li>
+        </ul>
+      </section>
+
+      <section class="checklist-group">
+        <h2 class="doc-section__title">02 · SEO, Open Graph &amp; Qualidade Visual</h2>
+        <ul class="checklist-list">
+          <li class="checklist-item">
+            <input id="chk-seo" type="checkbox" data-check="seo">
+            <label for="chk-seo">Títulos, meta descriptions, URLs canónicos, <code>robots.txt</code> e <code>sitemap.xml</code> confirmados.</label>
+          </li>
+          <li class="checklist-item">
+            <input id="chk-og" type="checkbox" data-check="og">
+            <label for="chk-og">Metadados Open Graph e imagem de partilha testados (WhatsApp, LinkedIn e e-mail).</label>
+          </li>
+          <li class="checklist-item">
+            <input id="chk-responsive" type="checkbox" data-check="responsive">
+            <label for="chk-responsive">Navegação, legibilidade e escala de imagens validadas em telemóvel e computador.</label>
+          </li>
+          <li class="checklist-item">
+            <input id="chk-perf" type="checkbox" data-check="perf">
+            <label for="chk-perf">Performance, carregamento de fontes e ausência de erros na consola confirmados.</label>
+          </li>
+        </ul>
+      </section>
+
+      <section class="checklist-group">
+        <h2 class="doc-section__title">03 · Formulários, Alertas &amp; Pagamentos</h2>
+        <ul class="checklist-list">
+          <li class="checklist-item">
+            <input id="chk-forms" type="checkbox" data-check="forms">
+            <label for="chk-forms">Formulários (Formspree / API) testados com envio real e confirmação de recepção pelo cliente.</label>
+          </li>
+          <li class="checklist-item">
+            <input id="chk-direct" type="checkbox" data-check="direct">
+            <label for="chk-direct">Links de e-mail directo, cópia de endereço e WhatsApp testados em dispositivo real.</label>
+          </li>
+          <li class="checklist-item">
+            <input id="chk-payments" type="checkbox" data-check="payments">
+            <label for="chk-payments">Pagamentos em produção (Stripe / MB WAY / transferência) e alertas de encomenda validados (se aplicável).</label>
+          </li>
+        </ul>
+      </section>
+
+      <section class="checklist-group">
+        <h2 class="doc-section__title">04 · Backups, Acessos &amp; Pós-Lançamento</h2>
+        <ul class="checklist-list">
+          <li class="checklist-item">
+            <input id="chk-backup" type="checkbox" data-check="backup">
+            <label for="chk-backup">Backup inicial completo (código, base de dados e activos) guardado em arquivo seguro.</label>
+          </li>
+          <li class="checklist-item">
+            <input id="chk-access" type="checkbox" data-check="access">
+            <label for="chk-access">Todos os acessos (domínio, alojamento, repositório, backoffice e pagamentos) entregues ao cliente.</label>
+          </li>
+          <li class="checklist-item">
+            <input id="chk-training" type="checkbox" data-check="training">
+            <label for="chk-training">Guia rápido ou sessão curta de autonomia realizada com a equipa do cliente.</label>
+          </li>
+          <li class="checklist-item">
+            <input id="chk-retainer" type="checkbox" data-check="retainer">
+            <label for="chk-retainer">Proposta opcional de acompanhamento mensal (alojamento, segurança e evoluções) apresentada.</label>
+          </li>
+        </ul>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section__title">Observações Finais &amp; Registo de Acessos</h2>
+        <textarea
+          id="check-notes"
+          class="doc-textarea"
+          data-field="check.notes"
+          data-mirror="mirror-check-notes"
+          rows="3"
+          placeholder="Registo de contas entregues, notas de alojamento ou próximos pontos acordados com o cliente."></textarea>
+        <div id="mirror-check-notes" class="print-mirror" aria-hidden="true"></div>
+      </section>
+
+      <footer class="doc-footer">
+        <div><strong>– clara.</strong> · Registo de Entrega &amp; Lançamento</div>
+        <div>contacto@clarastudio.pt · clarastudio.pt</div>
+      </footer>
+    </article>
+  </section>
+
+</main>
+
+<script src="/assets/modelos.js"></script>
+</body>
+</html>

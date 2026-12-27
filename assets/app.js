@@ -1,5 +1,5 @@
 /* =========================================================
-   CLARA STUDIO — app.js
+   CLARA — app.js
    Pure Vanilla JS · Accessible Modals · Conversion Helpers
 ========================================================= */
 
@@ -7,7 +7,7 @@
   'use strict';
 
   /* =========================================================
-     PURE VALIDATION HELPERS (exported for unit testing)
+     PURE VALIDATION & DIAGNOSTIC HELPERS (exported for unit testing)
   ========================================================= */
   const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -34,9 +34,54 @@
     return { valid: true, field: null, message: '' };
   }
 
-  // Export pure helper when loaded in Node test environment
+  function parseFormspreeError(status, body) {
+    const parts = [];
+    if (body && typeof body === 'object') {
+      if (typeof body.error === 'string' && body.error.trim()) {
+        parts.push(body.error.trim());
+      }
+      if (Array.isArray(body.errors)) {
+        body.errors.forEach(item => {
+          if (typeof item === 'string' && item.trim()) {
+            parts.push(item.trim());
+          } else if (item && typeof item === 'object') {
+            const msg = [item.field, item.message || item.code].filter(Boolean).join(': ');
+            if (msg) parts.push(msg);
+          }
+        });
+      }
+    } else if (typeof body === 'string' && body.trim()) {
+      parts.push(body.trim().slice(0, 200));
+    }
+
+    const detail = parts.join(' | ') || `HTTP ${status || 'desconhecido'}`;
+    const isRecaptchaBlock = status === 403 && /recaptcha/i.test(detail);
+
+    let userMessage =
+      'Não foi possível enviar através do formulário neste momento. Por favor, escreva directamente para contacto@clarastudio.pt ou via WhatsApp.';
+
+    if (status === 422) {
+      userMessage =
+        'Por favor, verifique o endereço de e-mail e os dados preenchidos antes de tentar novamente — ou escreva directamente para contacto@clarastudio.pt.';
+    } else if (status === 429) {
+      userMessage =
+        'Demasiadas tentativas seguidas. Aguarde um momento ou escreva directamente para contacto@clarastudio.pt ou via WhatsApp.';
+    } else if (isRecaptchaBlock || status === 404 || status === 403) {
+      userMessage =
+        'O envio automático do formulário está temporariamente indisponível. Por favor, escreva directamente para contacto@clarastudio.pt ou via WhatsApp.';
+    }
+
+    return {
+      status,
+      detail,
+      isRecaptchaBlock,
+      userMessage
+    };
+  }
+
+  // Export pure helpers when loaded in Node test environment
   if (typeof module !== 'undefined' && module.exports) {
-    module.exports = { validateContactPayload };
+    module.exports = { validateContactPayload, parseFormspreeError };
     return;
   }
 
@@ -175,11 +220,12 @@
   }
 
   /* =========================================================
-     CONTACT FORM — Validation + Progressive Enhancement
+     CONTACT FORM — Validation + Formspree AJAX + Diagnostics
   ========================================================= */
   document.querySelectorAll('form[data-contact-form]').forEach(form => {
     const statusEl = form.querySelector('[data-form-status]');
     const submitBtn = form.querySelector('button[type="submit"]');
+    let isSubmitting = false;
 
     function setStatus(type, text) {
       if (!statusEl) return;
@@ -189,13 +235,19 @@
 
     form.addEventListener('submit', async e => {
       e.preventDefault();
+      if (isSubmitting) return;
 
       const mensagemInput = form.querySelector('[name="mensagem"]');
       const emailInput = form.querySelector('[name="email"]');
-      const validation = validateContactPayload({
-        mensagem: mensagemInput?.value,
-        email: emailInput?.value
-      });
+      const nomeInput = form.querySelector('[name="nome"]');
+      const replyToInput = form.querySelector('[name="_replyto"]');
+      const gotchaInput = form.querySelector('[name="_gotcha"]');
+
+      const mensagem = String(mensagemInput?.value ?? '').trim();
+      const email = String(emailInput?.value ?? '').trim();
+      const nome = String(nomeInput?.value ?? '').trim();
+
+      const validation = validateContactPayload({ mensagem, email });
 
       if (!validation.valid) {
         setStatus('error', validation.message);
@@ -204,37 +256,90 @@
         return;
       }
 
-      const originalLabel = submitBtn ? submitBtn.textContent : 'enviar pedido';
+      // Sync _replyto and ensure browser autofill on honeypot never silently drops human submissions
+      if (replyToInput) replyToInput.value = email;
+      if (gotchaInput && gotchaInput.value) {
+        gotchaInput.value = '';
+      }
+
+      const formData = new FormData(form);
+      formData.set('mensagem', mensagem);
+      formData.set('email', email);
+      formData.set('_replyto', email);
+      if (nome) {
+        formData.set('nome', nome);
+      } else {
+        formData.delete('nome');
+      }
+      formData.set('_gotcha', '');
+      formData.set('pagina', window.location.pathname || '/');
+
+      const originalLabel = submitBtn ? submitBtn.textContent.trim() : 'enviar pedido';
+      isSubmitting = true;
       if (submitBtn) {
         submitBtn.disabled = true;
         submitBtn.textContent = 'a enviar…';
       }
 
+      const controller = typeof AbortController === 'function' ? new AbortController() : null;
+      const timeoutId = controller ? setTimeout(() => controller.abort(), 15000) : null;
+
       try {
         const response = await fetch(form.action, {
           method: 'POST',
-          body: new FormData(form),
-          headers: { Accept: 'application/json' }
+          body: formData,
+          headers: { Accept: 'application/json' },
+          signal: controller ? controller.signal : undefined
         });
+
+        let payload = null;
+        const contentType = response.headers.get('content-type') || '';
+        if (contentType.includes('application/json')) {
+          payload = await response.json().catch(() => null);
+        } else {
+          const textBody = await response.text().catch(() => '');
+          if (textBody) {
+            try {
+              payload = JSON.parse(textBody);
+            } catch (_parseErr) {
+              payload = textBody;
+            }
+          }
+        }
 
         if (response.ok) {
           form.reset();
+          if (replyToInput) replyToInput.value = '';
           setStatus(
             'success',
             'Mensagem recebida. Responderemos com uma proposta inicial em menos de 24 horas úteis.'
           );
         } else {
-          setStatus(
-            'error',
-            'Não foi possível enviar através do formulário. Pode escrever directamente para contacto@clarastudio.pt.'
-          );
+          const parsedError = parseFormspreeError(response.status, payload);
+          console.error('[Clara Contact Form] Erro Formspree:', {
+            status: response.status,
+            endpoint: form.action,
+            detail: parsedError.detail,
+            raw: payload
+          });
+          setStatus('error', parsedError.userMessage);
         }
-      } catch (_err) {
+      } catch (err) {
+        const isTimeout = err && err.name === 'AbortError';
+        console.error('[Clara Contact Form] Falha de ligação ao enviar:', {
+          endpoint: form.action,
+          timeout: Boolean(isTimeout),
+          error: err
+        });
         setStatus(
           'error',
-          'Falha de ligação ao enviar. Escreva directamente para contacto@clarastudio.pt ou via WhatsApp.'
+          isTimeout
+            ? 'O envio demorou demasiado tempo. Por favor, escreva directamente para contacto@clarastudio.pt ou via WhatsApp.'
+            : 'Falha de ligação ao enviar. Por favor, escreva directamente para contacto@clarastudio.pt ou via WhatsApp.'
         );
       } finally {
+        if (timeoutId) clearTimeout(timeoutId);
+        isSubmitting = false;
         if (submitBtn) {
           submitBtn.disabled = false;
           submitBtn.textContent = originalLabel;
@@ -323,6 +428,9 @@
   const modal = document.querySelector('.image-modal');
   const modalContent = modal?.querySelector('.image-modal__content');
   let currentZoom = 1;
+  let maxZoom = 2.5;
+  let currentNaturalWidth = 0;
+  let currentNaturalHeight = 0;
   let lastModalTrigger = null;
   let isDragging = false;
   let startX = 0;
@@ -361,15 +469,53 @@
     modalContent.addEventListener('mouseleave', stopDragging);
   }
 
-  function applyZoom(img, zoomValue) {
-    currentZoom = zoomValue;
-    img.style.transform = `scale(${currentZoom})`;
-    img.classList.toggle('zoomed', currentZoom > 1);
-    img.style.cursor = currentZoom > 1 ? 'zoom-out' : 'zoom-in';
-    if (modalContent) {
-      modalContent.style.overflow = currentZoom > 1 ? 'auto' : 'hidden';
-      modalContent.style.cursor = currentZoom > 1 ? 'grab' : 'default';
+  function updateModalControlsState() {
+    if (!modal) return;
+    const zoomInBtn = modal.querySelector('[data-zoom="in"]');
+    const zoomOutBtn = modal.querySelector('[data-zoom="out"]');
+    const metaEl = modal.querySelector('.image-modal__meta');
+
+    if (zoomInBtn) zoomInBtn.disabled = currentZoom >= maxZoom - 0.01;
+    if (zoomOutBtn) zoomOutBtn.disabled = currentZoom <= 0.75 + 0.01;
+
+    if (metaEl && currentNaturalWidth > 0 && currentNaturalHeight > 0) {
+      const dims = `${currentNaturalWidth} × ${currentNaturalHeight} px`;
+      const pct = `${Math.round(currentZoom * 100)}%`;
+      if (currentNaturalHeight > currentNaturalWidth * 1.8) {
+        metaEl.textContent = `${dims} · deslocar para ver completo (${pct})`;
+      } else if (currentNaturalWidth <= 1280) {
+        metaEl.textContent = `${dims} · resolução nativa (${pct})`;
+      } else {
+        metaEl.textContent = `${dims} · ${pct}`;
+      }
     }
+  }
+
+  function applyZoom(img, zoomValue) {
+    const clamped = Math.max(0.75, Math.min(maxZoom, zoomValue));
+    currentZoom = Number(clamped.toFixed(2));
+    const isTall = Boolean(modalContent?.classList.contains('is-tall-scroll'));
+    const baseW = img.offsetWidth || currentNaturalWidth;
+    const baseH = img.offsetHeight || currentNaturalHeight;
+    const overflowsViewport = Boolean(
+      modalContent &&
+      currentZoom > 1 &&
+      !isTall &&
+      (baseW * currentZoom > modalContent.clientWidth - 32 ||
+       baseH * currentZoom > modalContent.clientHeight - 32)
+    );
+    img.style.transform = currentZoom === 1 ? '' : `scale(${currentZoom})`;
+    img.style.transformOrigin = overflowsViewport
+      ? 'top left'
+      : (isTall ? 'top center' : 'center center');
+    img.classList.toggle('zoomed', currentZoom > 1);
+    img.style.cursor = currentZoom > 1 ? 'zoom-out' : (maxZoom > 1 ? 'zoom-in' : 'default');
+    if (modalContent) {
+      modalContent.classList.toggle('is-zoomed', overflowsViewport);
+      modalContent.style.overflow = currentZoom > 1 || isTall ? 'auto' : 'hidden';
+      modalContent.style.cursor = overflowsViewport || (isTall && currentZoom > 1) ? 'grab' : 'default';
+    }
+    updateModalControlsState();
   }
 
   function createZoomControls() {
@@ -383,6 +529,7 @@
       <button type="button" data-zoom="in" aria-label="Ampliar">+</button>
       <button type="button" data-zoom="reset" aria-label="Repor ampliação">1:1</button>
       <button type="button" data-zoom="out" aria-label="Reduzir">−</button>
+      <span class="image-modal__meta" aria-live="polite">100%</span>
     `;
     modal.appendChild(controls);
 
@@ -393,26 +540,66 @@
       const img = modalContent.querySelector('img');
       if (!img) return;
 
-      if (action === 'in' && currentZoom < 3) {
-        applyZoom(img, currentZoom + 0.5);
-      } else if (action === 'out' && currentZoom > 0.5) {
-        applyZoom(img, currentZoom - 0.5);
+      const step = maxZoom <= 1.25 ? 0.25 : 0.5;
+      if (action === 'in' && currentZoom < maxZoom) {
+        applyZoom(img, currentZoom + step);
+      } else if (action === 'out' && currentZoom > 0.75) {
+        applyZoom(img, currentZoom - step);
       } else if (action === 'reset') {
         applyZoom(img, 1);
       }
     });
   }
 
+  function configureModalImageBounds(img) {
+    if (!modalContent) return;
+    const natW = img.naturalWidth || 0;
+    const natH = img.naturalHeight || 0;
+    currentNaturalWidth = natW;
+    currentNaturalHeight = natH;
+
+    const isTallPage = natW > 0 && natH > natW * 1.8;
+    modalContent.classList.toggle('is-tall-scroll', isTallPage);
+
+    if (natW > 0 && natH > 0) {
+      if (isTallPage) {
+        maxZoom = natW <= 1280 ? 1.25 : 1.5;
+        img.style.maxWidth = `min(100%, ${natW}px)`;
+        img.style.maxHeight = 'none';
+        modalContent.style.overflow = 'auto';
+        modalContent.scrollTop = 0;
+        modalContent.scrollLeft = 0;
+      } else if (natW <= 1280) {
+        // Never upscale <=1280px screenshots beyond native dimensions at 1:1; keep max zoom tightly capped
+        maxZoom = 1.25;
+        img.style.maxWidth = `min(100%, ${natW}px)`;
+        img.style.maxHeight = `min(100%, ${natH}px)`;
+      } else {
+        maxZoom = 2;
+        img.style.maxWidth = `min(100%, ${natW}px)`;
+        img.style.maxHeight = `min(100%, ${natH}px)`;
+      }
+    } else {
+      maxZoom = 1.5;
+    }
+
+    applyZoom(img, 1);
+  }
+
   function openModal(html, hasZoom = false, trigger = document.activeElement) {
     if (!modal || !modalContent) return;
     lastModalTrigger = trigger instanceof HTMLElement ? trigger : document.activeElement;
     modalContent.innerHTML = html;
+    modalContent.classList.remove('is-tall-scroll', 'is-zoomed');
     modalContent.style.overflow = 'hidden';
     modalContent.style.cursor = 'default';
     modal.classList.add('is-open');
     modal.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
     currentZoom = 1;
+    maxZoom = 2;
+    currentNaturalWidth = 0;
+    currentNaturalHeight = 0;
     isDragging = false;
     modal.querySelector('[data-modal-close]')?.focus();
 
@@ -420,9 +607,14 @@
       createZoomControls();
       const img = modalContent.querySelector('img');
       if (img) {
-        img.style.cursor = 'zoom-in';
+        if (img.complete && img.naturalWidth > 0) {
+          configureModalImageBounds(img);
+        } else {
+          img.addEventListener('load', () => configureModalImageBounds(img), { once: true });
+        }
         img.addEventListener('click', () => {
-          applyZoom(img, currentZoom === 1 ? 2 : 1);
+          const targetZoom = currentZoom === 1 ? Math.min(maxZoom, 1.5) : 1;
+          applyZoom(img, targetZoom);
         });
       }
     } else {
@@ -441,6 +633,9 @@
 
     isDragging = false;
     currentZoom = 1;
+    currentNaturalWidth = 0;
+    currentNaturalHeight = 0;
+    modalContent.classList.remove('is-tall-scroll', 'is-zoomed');
     modalContent.style.overflow = 'hidden';
     modalContent.style.cursor = 'default';
 
@@ -546,7 +741,23 @@
   const themeToggle = document.querySelector('.theme-toggle');
   const html = document.documentElement;
 
-  const savedTheme = localStorage.getItem('clara-theme');
+  function readSavedTheme() {
+    try {
+      return localStorage.getItem('clara-theme');
+    } catch (_err) {
+      return null;
+    }
+  }
+
+  function writeSavedTheme(theme) {
+    try {
+      localStorage.setItem('clara-theme', theme);
+    } catch (_err) {
+      // Ignore storage restrictions
+    }
+  }
+
+  const savedTheme = readSavedTheme();
   const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
 
   if (savedTheme === 'dark') {
@@ -575,13 +786,13 @@
       } else {
         html.setAttribute('data-theme', 'dark');
       }
-      localStorage.setItem('clara-theme', newTheme);
+      writeSavedTheme(newTheme);
       updateToggleText();
     });
   }
 
   window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', e => {
-    if (!localStorage.getItem('clara-theme')) {
+    if (!readSavedTheme()) {
       if (e.matches) {
         html.setAttribute('data-theme', 'dark');
       } else {
@@ -590,4 +801,60 @@
       updateToggleText();
     }
   });
+
+  /* =========================================================
+     SUBTLE EDITORIAL REVEAL — Fail-safe, reduced-motion aware
+  ========================================================= */
+  const revealNodes = Array.from(document.querySelectorAll('[data-reveal]'));
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (revealNodes.length && !prefersReducedMotion && 'IntersectionObserver' in window) {
+    const pendingNodes = revealNodes.filter(el => el.getBoundingClientRect().top > window.innerHeight * 0.96);
+
+    if (pendingNodes.length) {
+      html.classList.add('js-reveal');
+      pendingNodes.forEach(el => el.classList.add('reveal-pending'));
+
+      const revealElement = el => {
+        el.classList.remove('reveal-pending');
+        el.classList.add('is-revealed');
+      };
+
+      const observer = new IntersectionObserver(
+        entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              revealElement(entry.target);
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.05, rootMargin: '0px 0px -32px 0px' }
+      );
+
+      pendingNodes.forEach(el => observer.observe(el));
+
+      // Safety fallback: reveal elements that pass above or near viewport on fast scroll / anchor jump
+      const revealVisibleFallback = () => {
+        pendingNodes.forEach(el => {
+          if (!el.classList.contains('reveal-pending')) return;
+          if (el.getBoundingClientRect().top <= window.innerHeight * 1.05) {
+            revealElement(el);
+            observer.unobserve(el);
+          }
+        });
+      };
+
+      window.addEventListener('scroll', revealVisibleFallback, { passive: true });
+      window.addEventListener('hashchange', revealVisibleFallback);
+      setTimeout(() => {
+        pendingNodes.forEach(el => {
+          if (el.classList.contains('reveal-pending') && el.getBoundingClientRect().top <= window.innerHeight * 1.1) {
+            revealElement(el);
+            observer.unobserve(el);
+          }
+        });
+      }, 900);
+    }
+  }
 })();

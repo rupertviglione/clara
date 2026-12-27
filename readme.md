@@ -1,6 +1,6 @@
-# Clara Studio
+# Clara
 
-Site institucional do **Clara Studio** (`clarastudio.pt`).  
+Site institucional da **Clara** (`clarastudio.pt`).  
 Presença digital focada em clareza, desempenho e credibilidade.
 
 Este projecto evita frameworks e dependências desnecessárias.  
@@ -10,7 +10,7 @@ O objectivo é controlo total sobre código, performance e mensagem.
 
 ## O que é
 
-Um site estático desenvolvido em **HTML5 semântico, CSS e JavaScript puro**, publicado via GitHub Pages para apresentar os serviços, o método e os trabalhos do Clara Studio:
+Um site estático desenvolvido em **HTML5 semântico, CSS e JavaScript puro**, publicado via GitHub Pages para apresentar os serviços, o método e os trabalhos da Clara:
 
 - websites rápidos e presença digital à medida
 - lojas online com backoffice dedicado
@@ -45,7 +45,7 @@ Um site estático desenvolvido em **HTML5 semântico, CSS e JavaScript puro**, p
 ├── index.html                        # Página inicial (proposta de valor, formatos e casos de estudo)
 ├── 404.html                          # Página de erro 404 personalizada (GitHub Pages)
 ├── presenca-digital/index.html       # Serviços, formatos de trabalho, antes/depois e FAQ
-├── metodo/index.html                 # Processo de trabalho em 6 etapas
+├── metodo/index.html                 # Processo de trabalho em 4 etapas
 ├── trabalhos/
 │   ├── index.html                    # Portefólio completo e casos de estudo
 │   └── levett/depois-preview.html    # Protótipo interactivo Levett & Quinn
