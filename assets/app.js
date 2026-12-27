@@ -376,10 +376,10 @@
     if (metaEl && currentNaturalWidth > 0 && currentNaturalHeight > 0) {
       const dims = `${currentNaturalWidth} × ${currentNaturalHeight} px`;
       const pct = `${Math.round(currentZoom * 100)}%`;
-      if (currentNaturalWidth <= 900) {
-        metaEl.textContent = `${dims} · resolução nativa (${pct})`;
-      } else if (currentNaturalHeight > currentNaturalWidth * 1.8) {
+      if (currentNaturalHeight > currentNaturalWidth * 1.8) {
         metaEl.textContent = `${dims} · deslocar para ver completo (${pct})`;
+      } else if (currentNaturalWidth <= 1280) {
+        metaEl.textContent = `${dims} · resolução nativa (${pct})`;
       } else {
         metaEl.textContent = `${dims} · ${pct}`;
       }
@@ -389,13 +389,26 @@
   function applyZoom(img, zoomValue) {
     const clamped = Math.max(0.75, Math.min(maxZoom, zoomValue));
     currentZoom = Number(clamped.toFixed(2));
-    img.style.transform = `scale(${currentZoom})`;
+    const isTall = Boolean(modalContent?.classList.contains('is-tall-scroll'));
+    const baseW = img.offsetWidth || currentNaturalWidth;
+    const baseH = img.offsetHeight || currentNaturalHeight;
+    const overflowsViewport = Boolean(
+      modalContent &&
+      currentZoom > 1 &&
+      !isTall &&
+      (baseW * currentZoom > modalContent.clientWidth - 32 ||
+       baseH * currentZoom > modalContent.clientHeight - 32)
+    );
+    img.style.transform = currentZoom === 1 ? '' : `scale(${currentZoom})`;
+    img.style.transformOrigin = overflowsViewport
+      ? 'top left'
+      : (isTall ? 'top center' : 'center center');
     img.classList.toggle('zoomed', currentZoom > 1);
     img.style.cursor = currentZoom > 1 ? 'zoom-out' : (maxZoom > 1 ? 'zoom-in' : 'default');
     if (modalContent) {
-      const isTall = modalContent.classList.contains('is-tall-scroll');
-      modalContent.style.overflow = currentZoom > 1 ? 'auto' : (isTall ? 'auto' : 'hidden');
-      modalContent.style.cursor = currentZoom > 1 ? 'grab' : 'default';
+      modalContent.classList.toggle('is-zoomed', overflowsViewport);
+      modalContent.style.overflow = currentZoom > 1 || isTall ? 'auto' : 'hidden';
+      modalContent.style.cursor = overflowsViewport || (isTall && currentZoom > 1) ? 'grab' : 'default';
     }
     updateModalControlsState();
   }
@@ -422,10 +435,11 @@
       const img = modalContent.querySelector('img');
       if (!img) return;
 
+      const step = maxZoom <= 1.25 ? 0.25 : 0.5;
       if (action === 'in' && currentZoom < maxZoom) {
-        applyZoom(img, currentZoom + 0.5);
+        applyZoom(img, currentZoom + step);
       } else if (action === 'out' && currentZoom > 0.75) {
-        applyZoom(img, currentZoom - 0.5);
+        applyZoom(img, currentZoom - step);
       } else if (action === 'reset') {
         applyZoom(img, 1);
       }
@@ -444,23 +458,24 @@
 
     if (natW > 0 && natH > 0) {
       if (isTallPage) {
-        maxZoom = 1.5;
+        maxZoom = natW <= 1280 ? 1.25 : 1.5;
         img.style.maxWidth = `min(100%, ${natW}px)`;
         img.style.maxHeight = 'none';
         modalContent.style.overflow = 'auto';
         modalContent.scrollTop = 0;
-      } else if (natW <= 900) {
-        // Limit zoom on lower-resolution captures to preserve sharpness
-        maxZoom = 1.5;
+        modalContent.scrollLeft = 0;
+      } else if (natW <= 1280) {
+        // Never upscale <=1280px screenshots beyond native dimensions at 1:1; keep max zoom tightly capped
+        maxZoom = 1.25;
         img.style.maxWidth = `min(100%, ${natW}px)`;
         img.style.maxHeight = `min(100%, ${natH}px)`;
       } else {
-        maxZoom = 2.5;
+        maxZoom = 2;
         img.style.maxWidth = `min(100%, ${natW}px)`;
         img.style.maxHeight = `min(100%, ${natH}px)`;
       }
     } else {
-      maxZoom = 2;
+      maxZoom = 1.5;
     }
 
     applyZoom(img, 1);
@@ -470,14 +485,14 @@
     if (!modal || !modalContent) return;
     lastModalTrigger = trigger instanceof HTMLElement ? trigger : document.activeElement;
     modalContent.innerHTML = html;
-    modalContent.classList.remove('is-tall-scroll');
+    modalContent.classList.remove('is-tall-scroll', 'is-zoomed');
     modalContent.style.overflow = 'hidden';
     modalContent.style.cursor = 'default';
     modal.classList.add('is-open');
     modal.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
     currentZoom = 1;
-    maxZoom = 2.5;
+    maxZoom = 2;
     currentNaturalWidth = 0;
     currentNaturalHeight = 0;
     isDragging = false;
@@ -515,7 +530,7 @@
     currentZoom = 1;
     currentNaturalWidth = 0;
     currentNaturalHeight = 0;
-    modalContent.classList.remove('is-tall-scroll');
+    modalContent.classList.remove('is-tall-scroll', 'is-zoomed');
     modalContent.style.overflow = 'hidden';
     modalContent.style.cursor = 'default';
 

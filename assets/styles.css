@@ -61,7 +61,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 6.5rem;
+  scroll-padding-top: 7rem;
   font-size: 16px;
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
@@ -307,6 +307,10 @@ ul {
   padding: 7rem 1.5rem 5rem;
   position: relative;
   z-index: 1;
+}
+
+.page.contacto {
+  padding-top: clamp(6.75rem, 18vw, 8.5rem);
 }
 
 .hero {
@@ -1435,6 +1439,51 @@ ul {
   line-height: 1.75;
 }
 
+/* Secondary section: Exercícios de método (/trabalhos/) */
+.method-exercises {
+  margin-top: 4.5rem;
+  padding-top: 3rem;
+  border-top: 1px solid var(--border);
+}
+
+.method-exercises__header {
+  margin-bottom: 2rem;
+}
+
+.method-exercises__heading {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 0.75rem;
+}
+
+.method-exercises__intro {
+  font-family: var(--font-serif);
+  font-size: 0.98rem;
+  line-height: 1.65;
+  color: var(--text-muted);
+  max-width: 60ch;
+}
+
+.exercise--secondary {
+  border-color: var(--border-subtle);
+  padding: clamp(1.35rem, 2.5vw, 2.25rem);
+  margin-bottom: 0;
+}
+
+.exercise--secondary .exercise-index {
+  background: transparent;
+  color: var(--text-muted);
+  border: 1px solid var(--border-subtle);
+}
+
+.exercise--secondary .exercise-title {
+  font-size: clamp(1.05rem, 2vw, 1.35rem);
+}
+
 /* Desktop brutalist hover elevations & hard offset shadows */
 @media (hover: hover) and (pointer: fine) {
   .exercise:hover {
@@ -1690,9 +1739,11 @@ html.js-reveal [data-reveal].is-revealed {
   inset: 0;
   z-index: 2500;
   display: none;
-  align-items: center;
+  align-items: flex-start;
   justify-content: center;
-  padding: 1rem;
+  padding: 1.25rem 1rem;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 .contact-modal.is-open {
@@ -1700,7 +1751,7 @@ html.js-reveal [data-reveal].is-revealed {
 }
 
 .contact-modal__overlay {
-  position: absolute;
+  position: fixed;
   inset: 0;
   background: rgba(0, 0, 0, 0.78);
 }
@@ -1710,8 +1761,7 @@ html.js-reveal [data-reveal].is-revealed {
   z-index: 1;
   width: 100%;
   max-width: 620px;
-  max-height: min(94vh, 820px);
-  overflow-y: auto;
+  margin: auto;
   background: var(--bg);
   color: var(--text);
   border: 1px solid var(--border);
@@ -1720,7 +1770,13 @@ html.js-reveal [data-reveal].is-revealed {
 }
 
 @media (min-width: 640px) {
+  .contact-modal {
+    padding: 2rem 1.25rem;
+  }
+
   .contact-modal__dialog {
+    max-height: min(92vh, 840px);
+    overflow-y: auto;
     padding: 1.85rem 2.25rem 1.75rem;
   }
 }
@@ -1828,14 +1884,20 @@ html.js-reveal [data-reveal].is-revealed {
   display: flex;
   align-items: center;
   justify-content: center;
-  overflow: hidden;
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 .image-modal__content.is-tall-scroll {
   align-items: flex-start;
-  overflow-y: auto;
-  overflow-x: hidden;
+  justify-content: center;
+  overflow: auto;
   padding: 0.5rem 0;
+}
+
+.image-modal__content.is-zoomed {
+  align-items: flex-start;
+  justify-content: flex-start;
 }
 
 .image-modal__content picture {
@@ -2223,7 +2285,11 @@ html.js-reveal [data-reveal].is-revealed {
   }
 
   .page {
-    padding: 6rem 1rem 4rem;
+    padding: 6.5rem 1rem 4rem;
+  }
+
+  .page.contacto {
+    padding-top: clamp(6.75rem, 18vw, 8.5rem);
   }
 
   .hero {
