@@ -14,6 +14,8 @@
   function validateContactPayload(payload) {
     const mensagem = String(payload?.mensagem ?? '').trim();
     const email = String(payload?.email ?? '').trim();
+    const requireConsent = Boolean(payload?.requireConsent);
+    const consentimento = Boolean(payload?.consentimento);
 
     if (mensagem.length < 10) {
       return {
@@ -28,6 +30,14 @@
         valid: false,
         field: 'email',
         message: 'Por favor, indique um endereço de e-mail válido.'
+      };
+    }
+
+    if (requireConsent && !consentimento) {
+      return {
+        valid: false,
+        field: 'consentimento',
+        message: 'Por favor, confirme que tomou conhecimento da Política de Privacidade antes de enviar.'
       };
     }
 
@@ -240,19 +250,28 @@
       const mensagemInput = form.querySelector('[name="mensagem"]');
       const emailInput = form.querySelector('[name="email"]');
       const nomeInput = form.querySelector('[name="nome"]');
+      const consentInput = form.querySelector('[name="consentimento"]');
       const replyToInput = form.querySelector('[name="_replyto"]');
       const gotchaInput = form.querySelector('[name="_gotcha"]');
 
       const mensagem = String(mensagemInput?.value ?? '').trim();
       const email = String(emailInput?.value ?? '').trim();
       const nome = String(nomeInput?.value ?? '').trim();
+      const requireConsent = Boolean(consentInput);
+      const consentimento = Boolean(consentInput?.checked);
 
-      const validation = validateContactPayload({ mensagem, email });
+      const validation = validateContactPayload({
+        mensagem,
+        email,
+        requireConsent,
+        consentimento
+      });
 
       if (!validation.valid) {
         setStatus('error', validation.message);
         if (validation.field === 'mensagem') mensagemInput?.focus();
         if (validation.field === 'email') emailInput?.focus();
+        if (validation.field === 'consentimento') consentInput?.focus();
         return;
       }
 
@@ -270,6 +289,9 @@
         formData.set('nome', nome);
       } else {
         formData.delete('nome');
+      }
+      if (requireConsent) {
+        formData.set('consentimento', 'aceite');
       }
       formData.set('_gotcha', '');
       formData.set('pagina', window.location.pathname || '/');

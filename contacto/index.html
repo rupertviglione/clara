@@ -48,7 +48,8 @@
     "mainEntity": {
       "@type": "Organization",
       "name": "Clara",
-      "email": "contacto@clarastudio.pt"
+      "email": "contacto@clarastudio.pt",
+      "telephone": "+351934342097"
     }
   }
   </script>
@@ -173,6 +174,19 @@
             >
           </div>
 
+          <div class="contact-consent">
+            <label class="contact-consent__label" for="consentimento">
+              <input
+                id="consentimento"
+                type="checkbox"
+                name="consentimento"
+                value="aceite"
+                class="contact-consent__checkbox"
+                required>
+              <span>Tomei conhecimento da <a href="/privacidade/" target="_blank" rel="noopener noreferrer">Política de Privacidade</a> para tratamento dos dados deste contacto.</span>
+            </label>
+          </div>
+
           <div class="contact-form__status" data-form-status role="status" aria-live="polite"></div>
 
           <!-- Acção -->
@@ -189,7 +203,7 @@
         <div class="direct-contact__row">
           <a href="mailto:contacto@clarastudio.pt" class="direct-contact__link">contacto@clarastudio.pt</a>
           <button type="button" class="copy-email-btn" data-copy-email="contacto@clarastudio.pt" aria-label="Copiar endereço de e-mail">copiar e-mail</button>
-          <a href="https://wa.me/351938556375" target="_blank" rel="noopener noreferrer" class="direct-contact__link">WhatsApp directo →</a>
+          <a href="https://wa.me/351934342097" target="_blank" rel="noopener noreferrer" class="direct-contact__link">WhatsApp directo →</a>
         </div>
         <p class="diagnostic-bridge diagnostic-bridge--modal">
           Ainda não sabe o que priorizar? <a href="https://diagnostico.clarastudio.pt" target="_blank" rel="noopener noreferrer">Comece pelo diagnóstico gratuito →</a>
@@ -216,13 +230,21 @@
   <div class="footer-direct" aria-label="Contacto directo">
     <a href="mailto:contacto@clarastudio.pt">contacto@clarastudio.pt</a>
     <button type="button" class="copy-email-btn" data-copy-email="contacto@clarastudio.pt" aria-label="Copiar endereço de e-mail">copiar e-mail</button>
-    <a href="https://wa.me/351938556375" target="_blank" rel="noopener noreferrer">WhatsApp directo</a>
+    <a href="https://wa.me/351934342097" target="_blank" rel="noopener noreferrer">WhatsApp directo</a>
   </div>
   <nav class="footer-links" aria-label="Links do rodapé">
     <a href="/presenca-digital/">presença digital</a>
     <a href="/metodo/">método</a>
     <a href="/trabalhos/">trabalhos</a>
   </nav>
+  <div class="footer-legal">
+    <nav class="footer-legal__nav" aria-label="Informação legal">
+      <a href="/privacidade/">Política de Privacidade</a>
+      <a href="/privacidade/#termos">Termos &amp; Informação Legal</a>
+      <a href="https://www.livroreclamacoes.pt/Inicio/" target="_blank" rel="noopener noreferrer">Livro de Reclamações Electrónico</a>
+    </nav>
+    <span class="footer-legal__meta">Lisboa, Portugal</span>
+  </div>
 </footer>
 
 <!-- Theme Toggle -->

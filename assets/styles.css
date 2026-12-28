@@ -767,8 +767,8 @@ strong .clara-mark {
 
 @media (min-width: 900px) {
   .formats-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 2.5rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.5rem 3rem;
   }
 }
 
@@ -1719,7 +1719,7 @@ html.js-reveal [data-reveal].is-revealed {
   margin-bottom: 0;
 }
 
-.contact-form label {
+.contact-form label:not(.contact-consent__label) {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -1730,7 +1730,7 @@ html.js-reveal [data-reveal].is-revealed {
   border: 0;
 }
 
-.contact-form input,
+.contact-form input:not([type="checkbox"]),
 .contact-form textarea {
   border: none;
   border-bottom: 1px solid var(--border-subtle);
@@ -1743,12 +1743,12 @@ html.js-reveal [data-reveal].is-revealed {
   transition: border-color 0.18s ease;
 }
 
-.contact-form input::placeholder,
+.contact-form input:not([type="checkbox"])::placeholder,
 .contact-form textarea::placeholder {
   color: var(--text-muted);
 }
 
-.contact-form input:focus,
+.contact-form input:not([type="checkbox"]):focus,
 .contact-form textarea:focus {
   outline: none;
   border-color: var(--text);
@@ -1770,6 +1770,43 @@ html.js-reveal [data-reveal].is-revealed {
   font-style: italic;
   color: var(--text-muted);
   margin-bottom: 0;
+}
+
+.contact-consent {
+  margin-top: 0.15rem;
+}
+
+.contact-consent__label {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  line-height: 1.55;
+  letter-spacing: 0.02em;
+  color: var(--text-muted);
+}
+
+.contact-consent__checkbox {
+  width: 16px;
+  height: 16px;
+  min-width: 16px;
+  margin-top: 0.15rem;
+  accent-color: var(--text);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.contact-consent__label a {
+  color: var(--text);
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.05rem;
+  transition: opacity 0.18s ease;
+}
+
+.contact-consent__label a:hover {
+  opacity: 0.7;
 }
 
 .contact-form .actions {
@@ -2254,6 +2291,127 @@ html.js-reveal [data-reveal].is-revealed {
 
 .footer-links a:hover {
   color: var(--text);
+}
+
+.footer-legal {
+  flex: 1 0 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem 1.5rem;
+  padding-top: 1.15rem;
+  margin-top: 0.35rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.footer-legal__nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem 1.5rem;
+}
+
+.footer-legal a {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  border-bottom: 1px solid transparent;
+  padding-bottom: 0.1rem;
+  transition: color 0.18s ease, border-color 0.18s ease;
+}
+
+.footer-legal a:hover {
+  color: var(--text);
+  border-color: var(--border);
+}
+
+.footer-legal__meta {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+@media (min-width: 641px) {
+  .footer-legal {
+    padding-right: 8.5rem;
+  }
+}
+
+/* -------------------------
+   LEGAL & PRIVACY PAGE
+------------------------- */
+.legal-meta-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem 2rem;
+  padding: 1.35rem 1.5rem;
+  border: 1px solid var(--border);
+  background: var(--card-bg);
+  margin-bottom: 1.75rem;
+}
+
+@media (min-width: 680px) {
+  .legal-meta-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.legal-meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.legal-meta-item dt {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.legal-meta-item dd {
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--text);
+}
+
+.legal-meta-item dd a {
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.05rem;
+  transition: opacity 0.18s ease;
+}
+
+.legal-meta-item dd a:hover {
+  opacity: 0.7;
+}
+
+.page.legal .section-content a:not(.cta):not(.hero-secondary-link) {
+  color: var(--text);
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.05rem;
+  transition: opacity 0.18s ease;
+}
+
+.page.legal .section-content a:not(.cta):not(.hero-secondary-link):hover {
+  opacity: 0.7;
+}
+
+.page.legal .approach-list {
+  margin-top: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.legal-updated {
+  font-family: var(--font-mono) !important;
+  font-size: 0.72rem !important;
+  letter-spacing: 0.06em;
+  color: var(--text-muted) !important;
+  margin-top: 1.5rem !important;
 }
 
 /* -------------------------
