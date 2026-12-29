@@ -864,7 +864,50 @@ strong .clara-mark {
   margin-bottom: 1.25rem;
 }
 
-/* FAQ Accordion (/presenca-digital/) */
+/* Compact Method Grid (/servicos/#metodo) */
+.method-compact-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+
+@media (min-width: 900px) {
+  .method-compact-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.25rem 3rem;
+  }
+}
+
+.method-compact-item {
+  border-top: 1px solid var(--border);
+  padding-top: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.method-compact-item__title {
+  font-family: var(--font-mono);
+  font-size: clamp(0.95rem, 1.3vw, 1.05rem);
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--text);
+}
+
+.method-compact-item__desc {
+  font-family: var(--font-serif);
+  font-size: 0.98rem;
+  line-height: 1.65;
+  color: var(--grey-dark);
+  margin-bottom: 0;
+  max-width: 54ch;
+}
+
+[data-theme="dark"] .method-compact-item__desc {
+  color: #cccccc;
+}
+
+/* FAQ Accordion (/servicos/) */
 .faq-list {
   display: flex;
   flex-direction: column;
@@ -1241,6 +1284,11 @@ strong .clara-mark {
   max-height: 380px;
 }
 
+.media-frame--ensaio {
+  aspect-ratio: 1875 / 1000;
+  max-height: 440px;
+}
+
 .media-frame__fallback {
   position: absolute;
   inset: 0;
@@ -1571,51 +1619,6 @@ strong .clara-mark {
   max-width: 52ch;
   margin: 0 auto 1.5rem;
   line-height: 1.75;
-}
-
-/* Secondary section: Exercícios de método (/trabalhos/) */
-.method-exercises {
-  margin-top: 4.5rem;
-  padding-top: 3rem;
-  border-top: 1px solid var(--border);
-}
-
-.method-exercises__header {
-  margin-bottom: 2rem;
-}
-
-.method-exercises__heading {
-  font-family: var(--font-mono);
-  font-size: 0.74rem;
-  font-weight: 500;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-  margin-bottom: 0.75rem;
-}
-
-.method-exercises__intro {
-  font-family: var(--font-serif);
-  font-size: 0.98rem;
-  line-height: 1.65;
-  color: var(--text-muted);
-  max-width: 60ch;
-}
-
-.exercise--secondary {
-  border-color: var(--border-subtle);
-  padding: clamp(1.35rem, 2.5vw, 2.25rem);
-  margin-bottom: 0;
-}
-
-.exercise--secondary .exercise-index {
-  background: transparent;
-  color: var(--text-muted);
-  border: 1px solid var(--border-subtle);
-}
-
-.exercise--secondary .exercise-title {
-  font-size: clamp(1.05rem, 2vw, 1.35rem);
 }
 
 /* Desktop brutalist hover elevations & hard offset shadows */
@@ -2539,11 +2542,6 @@ html.js-reveal [data-reveal].is-revealed {
   .section--wide .section-content,
   .section--comparison .section-content {
     max-width: none;
-  }
-
-  .work-compare {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.5rem;
   }
 
   .step {

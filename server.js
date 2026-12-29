@@ -73,6 +73,17 @@ const server = http.createServer((req, res) => {
   }
 
   const reqPath = (req.url || '/').split('?')[0];
+  if (reqPath === '/presenca-digital' || reqPath === '/presenca-digital/') {
+    res.writeHead(301, { Location: '/servicos/' });
+    res.end();
+    return;
+  }
+  if (reqPath === '/metodo' || reqPath === '/metodo/') {
+    res.writeHead(301, { Location: '/servicos/#metodo' });
+    res.end();
+    return;
+  }
+
   const filePath = resolveFilePath(req.url || '/');
 
   if (!filePath) {
