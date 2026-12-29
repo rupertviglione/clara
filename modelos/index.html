@@ -2,11 +2,11 @@
 <html lang="pt-PT">
 <head>
   <meta charset="utf-8">
-  <title>Modelos Operacionais | Clara</title>
+  <title>Modelos Operacionais | – clara.</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <meta name="googlebot" content="noindex, nofollow">
-  <meta name="description" content="Área interna de modelos operacionais da Clara: proposta comercial, briefing de projecto e checklist de lançamento.">
+  <meta name="description" content="Área interna de modelos operacionais da – clara.: proposta, briefing, acordo, adenda, nota de pagamento, checklist, guia de acessos, auto de entrega e NDA.">
 
   <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="/assets/media/favicon.svg">
@@ -30,7 +30,7 @@
   <div class="kit-topbar__inner">
     <div class="kit-topbar__row">
       <div class="kit-brand">
-        <a href="/" class="kit-brand__logo" aria-label="Voltar à página inicial da Clara">– clara.</a>
+        <a href="/" class="kit-brand__logo" aria-label="Voltar à página inicial da – clara.">– clara.</a>
         <span class="kit-brand__tag">Kit operacional interno</span>
         <span id="kit-save-status" class="kit-save-status" role="status" aria-live="polite">Rascunho local pronto</span>
       </div>
@@ -43,47 +43,37 @@
     </div>
 
     <div id="kit-reset-confirm" class="kit-confirm no-print" role="alertdialog" aria-labelledby="kit-confirm-label" hidden>
-      <p id="kit-confirm-label" class="kit-confirm__text">Repor este separador para o modelo base? Os dados actuais deste separador serão substituídos.</p>
+      <p id="kit-confirm-label" class="kit-confirm__text">Repor este documento para o modelo base? Os restantes documentos não serão alterados.</p>
       <div class="kit-confirm__actions">
         <button type="button" id="btn-confirm-reset" class="kit-btn kit-btn--primary kit-btn--sm">Confirmar reposição</button>
         <button type="button" id="btn-cancel-reset" class="kit-btn kit-btn--sm">Cancelar</button>
       </div>
     </div>
 
-    <div class="kit-topbar__row">
-      <div class="kit-tabs" role="tablist" aria-label="Modelos disponíveis">
-        <button
-          type="button"
-          id="tab-proposta"
-          class="kit-tab is-active"
-          role="tab"
-          aria-selected="true"
-          aria-controls="panel-proposta"
-          data-kit-tab="proposta">
-          01 · Proposta &amp; Orçamento
-        </button>
-        <button
-          type="button"
-          id="tab-briefing"
-          class="kit-tab"
-          role="tab"
-          aria-selected="false"
-          aria-controls="panel-briefing"
-          data-kit-tab="briefing">
-          02 · Briefing &amp; Diagnóstico
-        </button>
-        <button
-          type="button"
-          id="tab-checklist"
-          class="kit-tab"
-          role="tab"
-          aria-selected="false"
-          aria-controls="panel-checklist"
-          data-kit-tab="checklist">
-          03 · Checklist de Entrega
-        </button>
-      </div>
-      <p class="kit-notice">Dados guardados apenas neste dispositivo (localStorage) · sem envio externo.</p>
+    <div class="kit-topbar__nav-row">
+      <nav class="kit-tab-groups" aria-label="Modelos disponíveis">
+        <div class="kit-tab-group">
+          <span class="kit-tab-group__label">Comercial</span>
+          <div class="kit-tab-group__list" role="tablist" aria-label="Documentos comerciais">
+            <button type="button" id="tab-proposta" class="kit-tab is-active" role="tab" aria-selected="true" aria-controls="panel-proposta" data-kit-tab="proposta">Proposta</button>
+            <button type="button" id="tab-briefing" class="kit-tab" role="tab" aria-selected="false" aria-controls="panel-briefing" data-kit-tab="briefing">Briefing</button>
+            <button type="button" id="tab-acordo" class="kit-tab" role="tab" aria-selected="false" aria-controls="panel-acordo" data-kit-tab="acordo">Acordo / Contrato</button>
+            <button type="button" id="tab-adenda" class="kit-tab" role="tab" aria-selected="false" aria-controls="panel-adenda" data-kit-tab="adenda">Adenda (Extra)</button>
+            <button type="button" id="tab-pagamento" class="kit-tab" role="tab" aria-selected="false" aria-controls="panel-pagamento" data-kit-tab="pagamento">Nota de Pagamento</button>
+          </div>
+        </div>
+
+        <div class="kit-tab-group">
+          <span class="kit-tab-group__label">Operação &amp; Legal</span>
+          <div class="kit-tab-group__list" role="tablist" aria-label="Documentos de operação e legais">
+            <button type="button" id="tab-checklist" class="kit-tab" role="tab" aria-selected="false" aria-controls="panel-checklist" data-kit-tab="checklist">Checklist (Interna)</button>
+            <button type="button" id="tab-acessos" class="kit-tab" role="tab" aria-selected="false" aria-controls="panel-acessos" data-kit-tab="acessos">Guia de Acessos</button>
+            <button type="button" id="tab-auto" class="kit-tab" role="tab" aria-selected="false" aria-controls="panel-auto" data-kit-tab="auto">Auto de Entrega</button>
+            <button type="button" id="tab-nda" class="kit-tab" role="tab" aria-selected="false" aria-controls="panel-nda" data-kit-tab="nda">NDA</button>
+          </div>
+        </div>
+      </nav>
+      <p class="kit-notice">Dados guardados apenas neste dispositivo (localStorage · clara_modelos_v2) · sem envio externo.</p>
     </div>
   </div>
 </header>
@@ -91,19 +81,18 @@
 <main class="kit-workspace" id="main-content">
 
   <!-- =========================================================
-       SEPARADOR 01 — PROPOSTA COMERCIAL & ORÇAMENTO
+       01 — PROPOSTA COMERCIAL & ORÇAMENTO
   ========================================================= -->
-  <section
-    id="panel-proposta"
-    class="kit-panel is-active"
-    role="tabpanel"
-    aria-labelledby="tab-proposta">
+  <section id="panel-proposta" class="kit-panel is-active" role="tabpanel" aria-labelledby="tab-proposta">
 
     <div class="kit-presets no-print" role="group" aria-label="Pré-preenchimento rápido da proposta">
       <span class="kit-presets__label">Pré-preencher:</span>
       <button type="button" class="kit-preset-btn is-selected" data-preset="website">Website</button>
       <button type="button" class="kit-preset-btn" data-preset="ecommerce">Loja Online + Backoffice</button>
       <button type="button" class="kit-preset-btn" data-preset="ai">Aplicação / Automação IA</button>
+      <button type="button" class="kit-preset-btn" data-preset="intervencao48h">Intervenção 48h</button>
+      <button type="button" class="kit-preset-btn" data-preset="presencaCompleta">Presença Digital Completa</button>
+      <button type="button" class="kit-preset-btn" data-preset="acompanhamento">Acompanhamento / Pack Horas</button>
       <button type="button" class="kit-preset-btn" data-preset="clear">Limpar</button>
     </div>
 
@@ -111,7 +100,7 @@
       <header class="doc-header">
         <div class="doc-brand">
           <p class="doc-brand__mark">– clara.</p>
-          <p class="doc-brand__sub">Design &amp; Engenharia Web · Portugal</p>
+          <p class="doc-brand__sub">Design &amp; Engenharia Web · Lisboa, Portugal</p>
         </div>
 
         <div class="doc-header__meta">
@@ -119,21 +108,21 @@
           <div class="doc-meta-list">
             <div class="doc-meta-row">
               <label for="prop-ref">Ref.</label>
-              <input id="prop-ref" type="text" class="doc-meta-input" data-field="prop.ref" value="">
+              <input id="prop-ref" type="text" class="doc-meta-input" data-field="prop.ref">
             </div>
             <div class="doc-meta-row">
               <label for="prop-date">Data</label>
-              <input id="prop-date" type="text" class="doc-meta-input" data-field="prop.date" value="">
+              <input id="prop-date" type="text" class="doc-meta-input" data-field="prop.date">
             </div>
             <div class="doc-meta-row">
               <label for="prop-validity">Validade</label>
-              <input id="prop-validity" type="text" class="doc-meta-input" data-field="prop.validity" value="15 dias">
+              <input id="prop-validity" type="text" class="doc-meta-input" data-field="prop.validity">
             </div>
           </div>
         </div>
       </header>
 
-      <section class="doc-client-grid" aria-label="Dados do cliente">
+      <section class="doc-client-grid doc-client-grid--three" aria-label="Dados do cliente">
         <div class="doc-field">
           <label class="doc-field__label" for="prop-client-company">Cliente / Organização</label>
           <input id="prop-client-company" type="text" class="doc-input" data-field="prop.clientCompany" placeholder="Nome da empresa ou marca">
@@ -146,7 +135,7 @@
           <label class="doc-field__label" for="prop-client-contact">Contacto (E-mail / Telefone)</label>
           <input id="prop-client-contact" type="text" class="doc-input doc-input--mono" data-field="prop.clientContact" placeholder="cliente@empresa.pt">
         </div>
-        <div class="doc-field">
+        <div class="doc-field doc-field--full">
           <label class="doc-field__label" for="prop-project-title">Projecto</label>
           <input id="prop-project-title" type="text" class="doc-input" data-field="prop.projectTitle" placeholder="Designação do projecto">
         </div>
@@ -154,25 +143,13 @@
 
       <section class="doc-section">
         <h2 class="doc-section__title">01 · Contexto &amp; Objectivo</h2>
-        <textarea
-          id="prop-context"
-          class="doc-textarea"
-          data-field="prop.context"
-          data-mirror="mirror-prop-context"
-          rows="3"
-          aria-label="Contexto e Objectivo"></textarea>
+        <textarea id="prop-context" class="doc-textarea" data-field="prop.context" data-mirror="mirror-prop-context" rows="3" aria-label="Contexto e Objectivo"></textarea>
         <div id="mirror-prop-context" class="print-mirror" aria-hidden="true"></div>
       </section>
 
       <section class="doc-section doc-section--allow-break">
         <h2 class="doc-section__title">02 · Âmbito &amp; Entregáveis</h2>
-        <textarea
-          id="prop-scope"
-          class="doc-textarea"
-          data-field="prop.scope"
-          data-mirror="mirror-prop-scope"
-          rows="6"
-          aria-label="Âmbito e Entregáveis"></textarea>
+        <textarea id="prop-scope" class="doc-textarea" data-field="prop.scope" data-mirror="mirror-prop-scope" rows="6" aria-label="Âmbito e Entregáveis"></textarea>
         <div id="mirror-prop-scope" class="print-mirror" aria-hidden="true"></div>
       </section>
 
@@ -203,30 +180,26 @@
             <span class="budget-total-label">Total do projecto</span>
             <strong id="budget-total" class="budget-total-value">950,00 €</strong>
           </div>
-          <input
-            id="prop-tax-note"
-            type="text"
-            class="budget-tax-input"
-            data-field="prop.taxNote"
-            aria-label="Nota de IVA"
-            value="Valores em euros. Isento de IVA ao abrigo do art.º 53.º do CIVA (ou acresce IVA à taxa legal em vigor).">
+          <textarea id="prop-tax-note" rows="1" class="budget-tax-input" data-field="prop.taxNote" data-mirror="mirror-prop-tax" aria-label="Nota de IVA"></textarea>
+          <div id="mirror-prop-tax" class="print-mirror budget-tax-print" aria-hidden="true"></div>
         </div>
 
         <div class="budget-conditions">
           <div class="budget-toggles no-print">
-            <label class="budget-toggle-row">
-              <input id="prop-split-5050" type="checkbox" checked>
-              <span>Pagamento estruturado em 50% adjudicação / 50% entrega final</span>
-            </label>
+            <div class="doc-inline-control">
+              <label class="doc-field__label" for="prop-payment-scheme">Esquema de pagamento</label>
+              <select id="prop-payment-scheme" class="doc-select" aria-label="Esquema de pagamento">
+                <option value="50_50">50% adjudicação / 50% entrega</option>
+                <option value="100">100% na adjudicação</option>
+                <option value="40_30_30">40% arranque / 30% intermédio / 30% entrega</option>
+                <option value="mensal">Mensal adiantado (sem fidelização)</option>
+                <option value="custom">Personalizado</option>
+              </select>
+            </div>
 
             <div id="prop-custom-payment-wrap" hidden>
               <label class="doc-field__label" for="prop-payment-custom">Condições de pagamento personalizadas</label>
-              <input
-                id="prop-payment-custom"
-                type="text"
-                class="doc-input"
-                data-field="prop.paymentCustom"
-                placeholder="Ex.: 40% adjudicação · 30% validação · 30% entrega">
+              <input id="prop-payment-custom" type="text" class="doc-input" data-field="prop.paymentCustom" placeholder="Ex.: 50% arranque · 50% após publicação">
             </div>
 
             <label class="budget-toggle-row">
@@ -236,19 +209,9 @@
 
             <div id="prop-retainer-fields" class="budget-retainer-fields">
               <label class="doc-field__label" for="prop-retainer-amount">Valor mensal (€)</label>
-              <input
-                id="prop-retainer-amount"
-                type="number"
-                min="0"
-                step="5"
-                class="budget-num-input"
-                value="75">
+              <input id="prop-retainer-amount" type="number" min="0" step="5" class="budget-num-input" value="65">
               <label class="doc-field__label" for="prop-retainer-desc">Âmbito</label>
-              <input
-                id="prop-retainer-desc"
-                type="text"
-                class="doc-input budget-retainer-desc"
-                value="Alojamento, segurança, backups e pequenas actualizações">
+              <input id="prop-retainer-desc" type="text" class="doc-input budget-retainer-desc" value="Alojamento, segurança, backups e pequenas actualizações">
             </div>
           </div>
 
@@ -259,7 +222,7 @@
             </p>
             <p id="prop-retainer-summary-row" class="budget-condition-line">
               <strong>Acompanhamento mensal (opcional):</strong>
-              <span id="prop-retainer-summary">75,00 € / mês (sem fidelização) — Alojamento, segurança, backups e pequenas actualizações.</span>
+              <span id="prop-retainer-summary">65,00 € / mês (sem fidelização).</span>
             </p>
           </div>
         </div>
@@ -269,52 +232,46 @@
         <h2 class="doc-section__title">04 · Prazos, Validade &amp; Aprovação</h2>
         <div class="doc-field doc-field--spaced">
           <label class="doc-field__label" for="prop-timeline">Prazo estimado</label>
-          <input id="prop-timeline" type="text" class="doc-input" data-field="prop.timeline" value="">
+          <input id="prop-timeline" type="text" class="doc-input" data-field="prop.timeline">
         </div>
-        <textarea
-          id="prop-notes"
-          class="doc-textarea"
-          data-field="prop.notes"
-          data-mirror="mirror-prop-notes"
-          rows="3"
-          aria-label="Validade e notas finais"></textarea>
+        <div class="doc-field doc-field--spaced">
+          <label class="doc-field__label" for="prop-availability">Disponibilidade / Janela de arranque</label>
+          <input id="prop-availability" type="text" class="doc-input" data-field="prop.availability" placeholder="Próxima janela de arranque disponível: [data], para adjudicações confirmadas até [data].">
+        </div>
+        <textarea id="prop-notes" class="doc-textarea" data-field="prop.notes" data-mirror="mirror-prop-notes" rows="3" aria-label="Validade e notas finais"></textarea>
         <div id="mirror-prop-notes" class="print-mirror" aria-hidden="true"></div>
       </section>
 
-      <footer class="doc-footer">
-        <div><strong>– clara.</strong> · Design &amp; Engenharia Web</div>
-        <div>contacto@clarastudio.pt · clarastudio.pt · +351 934 342 097</div>
+      <footer class="doc-footer doc-footer--official">
+        <div class="doc-footer__row">
+          <div><strong>– clara.</strong> · Proposta Comercial &amp; Orçamento</div>
+          <div>contacto@clarastudio.pt · clarastudio.pt · +351 934 342 097</div>
+        </div>
+        <div class="doc-footer__legal">Nuno Gonçalo Machado Ricardo Godinho Rodrigues · NIF 243911386 · Lisboa, Portugal</div>
       </footer>
     </article>
   </section>
 
   <!-- =========================================================
-       SEPARADOR 02 — BRIEFING & DIAGNÓSTICO DE PROJECTO
+       02 — BRIEFING & DIAGNÓSTICO DE PROJECTO
   ========================================================= -->
-  <section
-    id="panel-briefing"
-    class="kit-panel"
-    role="tabpanel"
-    aria-labelledby="tab-briefing"
-    hidden>
-
+  <section id="panel-briefing" class="kit-panel" role="tabpanel" aria-labelledby="tab-briefing" hidden>
     <article class="a4-sheet" aria-label="Guião de Briefing e Diagnóstico de Projecto">
       <header class="doc-header">
         <div class="doc-brand">
           <p class="doc-brand__mark">– clara.</p>
           <p class="doc-brand__sub">Diagnóstico Inicial · Chamada de Alinhamento</p>
         </div>
-
         <div class="doc-header__meta">
           <p class="doc-type">Briefing &amp; Diagnóstico de Projecto</p>
           <div class="doc-meta-list">
             <div class="doc-meta-row">
               <label for="brief-date">Data</label>
-              <input id="brief-date" type="text" class="doc-meta-input" data-field="brief.date" value="">
+              <input id="brief-date" type="text" class="doc-meta-input" data-field="brief.date">
             </div>
             <div class="doc-meta-row">
               <label for="brief-channel">Canal</label>
-              <input id="brief-channel" type="text" class="doc-meta-input" data-field="brief.channel" value="Chamada / Reunião">
+              <input id="brief-channel" type="text" class="doc-meta-input" data-field="brief.channel">
             </div>
           </div>
         </div>
@@ -341,118 +298,446 @@
 
       <section class="doc-section">
         <h2 class="doc-section__title">01 · Negócio &amp; Contexto Actual</h2>
-        <textarea
-          id="brief-business"
-          class="doc-textarea"
-          data-field="brief.business"
-          data-mirror="mirror-brief-business"
-          rows="3"
-          placeholder="O que faz a organização, quais os serviços ou produtos prioritários e qual o momento actual."></textarea>
+        <textarea id="brief-business" class="doc-textarea" data-field="brief.business" data-mirror="mirror-brief-business" rows="3" placeholder="O que faz a organização, quais os serviços ou produtos prioritários e qual o momento actual."></textarea>
         <div id="mirror-brief-business" class="print-mirror" aria-hidden="true"></div>
       </section>
 
       <section class="doc-section">
         <h2 class="doc-section__title">02 · Problema Principal &amp; Objectivo</h2>
-        <textarea
-          id="brief-problem"
-          class="doc-textarea"
-          data-field="brief.problem"
-          data-mirror="mirror-brief-problem"
-          rows="3"
-          placeholder="O que não funciona hoje? Que resultado concreto define o sucesso deste projecto (pedidos de orçamento, vendas, eficiência interna)?"></textarea>
+        <textarea id="brief-problem" class="doc-textarea" data-field="brief.problem" data-mirror="mirror-brief-problem" rows="3" placeholder="O que não funciona hoje? Que resultado concreto define o sucesso deste projecto (pedidos de orçamento, vendas, eficiência interna)?"></textarea>
         <div id="mirror-brief-problem" class="print-mirror" aria-hidden="true"></div>
       </section>
 
       <section class="doc-section">
         <h2 class="doc-section__title">03 · Público-Alvo &amp; Decisores</h2>
-        <textarea
-          id="brief-audience"
-          class="doc-textarea"
-          data-field="brief.audience"
-          data-mirror="mirror-brief-audience"
-          rows="3"
-          placeholder="Quem visita o site ou usa a aplicação? Que dúvidas ou objecções precisa de esclarecer nos primeiros segundos?"></textarea>
+        <textarea id="brief-audience" class="doc-textarea" data-field="brief.audience" data-mirror="mirror-brief-audience" rows="3" placeholder="Quem visita o site ou usa a aplicação? Que dúvidas ou objecções precisa de esclarecer nos primeiros segundos?"></textarea>
         <div id="mirror-brief-audience" class="print-mirror" aria-hidden="true"></div>
       </section>
 
       <section class="doc-section">
         <h2 class="doc-section__title">04 · Referências &amp; Tom Editorial</h2>
-        <textarea
-          id="brief-references"
-          class="doc-textarea"
-          data-field="brief.references"
-          data-mirror="mirror-brief-references"
-          rows="3"
-          placeholder="Websites, marcas ou experiências de referência (e o que evitar). Existe identidade visual ou fotografia pronta?"></textarea>
+        <textarea id="brief-references" class="doc-textarea" data-field="brief.references" data-mirror="mirror-brief-references" rows="3" placeholder="Websites, marcas ou experiências de referência (e o que evitar). Existe identidade visual ou fotografia pronta?"></textarea>
         <div id="mirror-brief-references" class="print-mirror" aria-hidden="true"></div>
       </section>
 
       <section class="doc-section">
         <h2 class="doc-section__title">05 · Funcionalidades Obrigatórias &amp; Integrações</h2>
-        <textarea
-          id="brief-features"
-          class="doc-textarea"
-          data-field="brief.features"
-          data-mirror="mirror-brief-features"
-          rows="4"
-          placeholder="Idiomas, formulários, catálogo/variantes, pagamentos (Stripe/MB WAY), backoffice privado, integrações de API, automações com IA."></textarea>
+        <textarea id="brief-features" class="doc-textarea" data-field="brief.features" data-mirror="mirror-brief-features" rows="4" placeholder="Idiomas, formulários, catálogo/variantes, pagamentos (Stripe/MB WAY), backoffice privado, integrações de API, automações com IA."></textarea>
         <div id="mirror-brief-features" class="print-mirror" aria-hidden="true"></div>
       </section>
 
       <section class="doc-section">
         <h2 class="doc-section__title">06 · Prazo Desejado &amp; Orçamento Estimado</h2>
-        <textarea
-          id="brief-budget-time"
-          class="doc-textarea"
-          data-field="brief.budgetTime"
-          data-mirror="mirror-brief-budget-time"
-          rows="3"
-          placeholder="Data-alvo de lançamento, margem de investimento prevista e quem assegura conteúdos/aprovações do lado do cliente."></textarea>
+        <textarea id="brief-budget-time" class="doc-textarea" data-field="brief.budgetTime" data-mirror="mirror-brief-budget-time" rows="3" placeholder="Data-alvo de lançamento, margem de investimento prevista e quem assegura conteúdos/aprovações do lado do cliente."></textarea>
         <div id="mirror-brief-budget-time" class="print-mirror" aria-hidden="true"></div>
       </section>
 
       <section class="doc-section">
         <h2 class="doc-section__title">07 · Próximos Passos &amp; Acções</h2>
-        <textarea
-          id="brief-next-steps"
-          class="doc-textarea"
-          data-field="brief.nextSteps"
-          data-mirror="mirror-brief-next-steps"
-          rows="3"
-          placeholder="Envio de proposta escrita em menos de 24 horas úteis; materiais pendentes a receber do cliente."></textarea>
+        <textarea id="brief-next-steps" class="doc-textarea" data-field="brief.nextSteps" data-mirror="mirror-brief-next-steps" rows="3" placeholder="Envio de proposta escrita em menos de 24 horas úteis; materiais pendentes a receber do cliente."></textarea>
         <div id="mirror-brief-next-steps" class="print-mirror" aria-hidden="true"></div>
       </section>
 
-      <footer class="doc-footer">
-        <div><strong>– clara.</strong> · Briefing &amp; Diagnóstico</div>
-        <div>contacto@clarastudio.pt · clarastudio.pt</div>
+      <footer class="doc-footer doc-footer--official">
+        <div class="doc-footer__row">
+          <div><strong>– clara.</strong> · Briefing &amp; Diagnóstico</div>
+          <div>contacto@clarastudio.pt · clarastudio.pt · +351 934 342 097</div>
+        </div>
+        <div class="doc-footer__legal">Nuno Gonçalo Machado Ricardo Godinho Rodrigues · NIF 243911386 · Lisboa, Portugal</div>
       </footer>
     </article>
   </section>
 
   <!-- =========================================================
-       SEPARADOR 03 — CHECKLIST DE ENTREGA & LANÇAMENTO
+       03 — ACORDO DE PRESTAÇÃO DE SERVIÇOS & CONDIÇÕES GERAIS
   ========================================================= -->
-  <section
-    id="panel-checklist"
-    class="kit-panel"
-    role="tabpanel"
-    aria-labelledby="tab-checklist"
-    hidden>
+  <section id="panel-acordo" class="kit-panel" role="tabpanel" aria-labelledby="tab-acordo" hidden>
+    <article class="a4-sheet" aria-label="Acordo de Prestação de Serviços e Condições Gerais">
+      <header class="doc-header">
+        <div class="doc-brand">
+          <p class="doc-brand__mark">– clara.</p>
+          <p class="doc-brand__sub">Condições Gerais de Prestação de Serviços</p>
+        </div>
+        <div class="doc-header__meta">
+          <p class="doc-type">Acordo de Prestação de Serviços</p>
+          <div class="doc-meta-list">
+            <div class="doc-meta-row">
+              <label for="acordo-ref">Ref. Contrato</label>
+              <input id="acordo-ref" type="text" class="doc-meta-input" data-field="acordo.ref">
+            </div>
+            <div class="doc-meta-row">
+              <label for="acordo-proposal-ref">Ref. Proposta</label>
+              <input id="acordo-proposal-ref" type="text" class="doc-meta-input" data-field="acordo.proposalRef">
+            </div>
+            <div class="doc-meta-row">
+              <label for="acordo-date">Data</label>
+              <input id="acordo-date" type="text" class="doc-meta-input" data-field="acordo.date">
+            </div>
+          </div>
+        </div>
+      </header>
 
+      <section class="doc-parties-grid" aria-label="Identificação das partes">
+        <div class="doc-party-card">
+          <h2 class="doc-party-card__title">Prestador de Serviços</h2>
+          <p class="doc-party-static">Nuno Gonçalo Machado Ricardo Godinho Rodrigues, a operar sob a marca <strong>– clara.</strong></p>
+          <p class="doc-party-static doc-party-static--mono">NIF 243911386 · Lisboa, Portugal<br>contacto@clarastudio.pt · +351 934 342 097</p>
+        </div>
+        <div class="doc-party-card">
+          <h2 class="doc-party-card__title">Cliente</h2>
+          <div class="doc-field">
+            <label class="doc-field__label" for="acordo-client-company">Nome / Denominação</label>
+            <input id="acordo-client-company" type="text" class="doc-input" data-field="acordo.clientCompany" placeholder="Empresa ou nome completo">
+          </div>
+          <div class="doc-field">
+            <label class="doc-field__label" for="acordo-client-nif">NIF / NIPC</label>
+            <input id="acordo-client-nif" type="text" class="doc-input doc-input--mono" data-field="acordo.clientNif" placeholder="500 000 000">
+          </div>
+          <div class="doc-field">
+            <label class="doc-field__label" for="acordo-client-address">Morada</label>
+            <input id="acordo-client-address" type="text" class="doc-input" data-field="acordo.clientAddress" placeholder="Morada completa">
+          </div>
+          <div class="doc-field">
+            <label class="doc-field__label" for="acordo-client-rep">Representante</label>
+            <input id="acordo-client-rep" type="text" class="doc-input" data-field="acordo.clientRep" placeholder="Nome e qualidade">
+          </div>
+          <div class="doc-field">
+            <label class="doc-field__label" for="acordo-client-email">E-mail</label>
+            <input id="acordo-client-email" type="text" class="doc-input doc-input--mono" data-field="acordo.clientEmail" placeholder="cliente@empresa.pt">
+          </div>
+        </div>
+      </section>
+
+      <section class="doc-section doc-section--allow-break">
+        <h2 class="doc-section__title">Cláusulas &amp; Condições Gerais</h2>
+
+        <div class="doc-clause">
+          <h3 class="doc-clause__title">01 · Objecto &amp; Âmbito</h3>
+          <textarea id="acordo-c01" class="doc-textarea" data-field="acordo.c01" data-mirror="mirror-acordo-c01" rows="2"></textarea>
+          <div id="mirror-acordo-c01" class="print-mirror" aria-hidden="true"></div>
+        </div>
+
+        <div class="doc-clause">
+          <h3 class="doc-clause__title">02 · Valor &amp; Plano de Pagamento</h3>
+          <textarea id="acordo-c02" class="doc-textarea" data-field="acordo.c02" data-mirror="mirror-acordo-c02" rows="2"></textarea>
+          <div id="mirror-acordo-c02" class="print-mirror" aria-hidden="true"></div>
+        </div>
+
+        <div class="doc-clause">
+          <h3 class="doc-clause__title">03 · Prazos &amp; Materiais do Cliente</h3>
+          <textarea id="acordo-c03" class="doc-textarea" data-field="acordo.c03" data-mirror="mirror-acordo-c03" rows="2"></textarea>
+          <div id="mirror-acordo-c03" class="print-mirror" aria-hidden="true"></div>
+        </div>
+
+        <div class="doc-clause">
+          <h3 class="doc-clause__title">04 · Revisões</h3>
+          <textarea id="acordo-c04" class="doc-textarea" data-field="acordo.c04" data-mirror="mirror-acordo-c04" rows="2"></textarea>
+          <div id="mirror-acordo-c04" class="print-mirror" aria-hidden="true"></div>
+        </div>
+
+        <div class="doc-clause">
+          <h3 class="doc-clause__title">05 · Propriedade Intelectual &amp; Acessos</h3>
+          <textarea id="acordo-c05" class="doc-textarea" data-field="acordo.c05" data-mirror="mirror-acordo-c05" rows="3"></textarea>
+          <div id="mirror-acordo-c05" class="print-mirror" aria-hidden="true"></div>
+        </div>
+
+        <div class="doc-clause">
+          <h3 class="doc-clause__title">06 · Garantia Técnica</h3>
+          <textarea id="acordo-c06" class="doc-textarea" data-field="acordo.c06" data-mirror="mirror-acordo-c06" rows="2"></textarea>
+          <div id="mirror-acordo-c06" class="print-mirror" aria-hidden="true"></div>
+        </div>
+
+        <div class="doc-clause">
+          <h3 class="doc-clause__title">07 · Confidencialidade &amp; RGPD</h3>
+          <textarea id="acordo-c07" class="doc-textarea" data-field="acordo.c07" data-mirror="mirror-acordo-c07" rows="2"></textarea>
+          <div id="mirror-acordo-c07" class="print-mirror" aria-hidden="true"></div>
+        </div>
+
+        <div class="doc-clause">
+          <h3 class="doc-clause__title">08 · Lei Aplicável &amp; RAL</h3>
+          <textarea id="acordo-c08" class="doc-textarea" data-field="acordo.c08" data-mirror="mirror-acordo-c08" rows="2"></textarea>
+          <div id="mirror-acordo-c08" class="print-mirror" aria-hidden="true"></div>
+        </div>
+      </section>
+
+      <section class="doc-signatures" aria-label="Assinaturas">
+        <div class="doc-signature-box">
+          <div class="doc-signature-box__line"></div>
+          <p class="doc-signature-box__role">Pelo Prestador (– clara.)</p>
+          <p class="doc-signature-box__meta">Nuno Gonçalo Machado Ricardo Godinho Rodrigues · NIF 243911386</p>
+        </div>
+        <div class="doc-signature-box">
+          <div class="doc-signature-box__line"></div>
+          <p class="doc-signature-box__role">Pelo Cliente</p>
+          <p class="doc-signature-box__meta">Nome, qualidade e data</p>
+        </div>
+      </section>
+
+      <footer class="doc-footer doc-footer--official">
+        <div class="doc-footer__row">
+          <div><strong>– clara.</strong> · Acordo de Prestação de Serviços</div>
+          <div>contacto@clarastudio.pt · clarastudio.pt · +351 934 342 097</div>
+        </div>
+        <div class="doc-footer__legal">Nuno Gonçalo Machado Ricardo Godinho Rodrigues · NIF 243911386 · Lisboa, Portugal</div>
+      </footer>
+    </article>
+  </section>
+
+  <!-- =========================================================
+       04 — ADENDA DE ALTERAÇÃO DE ÂMBITO (EXTRA)
+  ========================================================= -->
+  <section id="panel-adenda" class="kit-panel" role="tabpanel" aria-labelledby="tab-adenda" hidden>
+    <article class="a4-sheet" aria-label="Adenda de Alteração de Âmbito">
+      <header class="doc-header">
+        <div class="doc-brand">
+          <p class="doc-brand__mark">– clara.</p>
+          <p class="doc-brand__sub">Pedido Adicional · Fora do Âmbito Inicial</p>
+        </div>
+        <div class="doc-header__meta">
+          <p class="doc-type">Adenda de Alteração de Âmbito</p>
+          <div class="doc-meta-list">
+            <div class="doc-meta-row">
+              <label for="adenda-ref">Ref. Adenda</label>
+              <input id="adenda-ref" type="text" class="doc-meta-input" data-field="adenda.ref">
+            </div>
+            <div class="doc-meta-row">
+              <label for="adenda-origin-ref">Proposta Origem</label>
+              <input id="adenda-origin-ref" type="text" class="doc-meta-input" data-field="adenda.originRef">
+            </div>
+            <div class="doc-meta-row">
+              <label for="adenda-date">Data</label>
+              <input id="adenda-date" type="text" class="doc-meta-input" data-field="adenda.date">
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <section class="doc-client-grid" aria-label="Identificação da adenda">
+        <div class="doc-field">
+          <label class="doc-field__label" for="adenda-client">Cliente / Organização</label>
+          <input id="adenda-client" type="text" class="doc-input" data-field="adenda.clientCompany" placeholder="Nome do cliente">
+        </div>
+        <div class="doc-field">
+          <label class="doc-field__label" for="adenda-project">Projecto</label>
+          <input id="adenda-project" type="text" class="doc-input" data-field="adenda.projectTitle" placeholder="Designação do projecto">
+        </div>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section__title">01 · Descrição do Pedido Adicional</h2>
+        <textarea id="adenda-request" class="doc-textarea" data-field="adenda.requestDesc" data-mirror="mirror-adenda-request" rows="4" placeholder="Descreva claramente o pedido adicional, funcionalidades ou alterações solicitadas fora do âmbito aprovado originalmente."></textarea>
+        <div id="mirror-adenda-request" class="print-mirror" aria-hidden="true"></div>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section__title">02 · Impacto no Cronograma</h2>
+        <textarea id="adenda-impact" class="doc-textarea" data-field="adenda.scheduleImpact" data-mirror="mirror-adenda-impact" rows="2"></textarea>
+        <div id="mirror-adenda-impact" class="print-mirror" aria-hidden="true"></div>
+      </section>
+
+      <section class="doc-section doc-section--allow-break">
+        <h2 class="doc-section__title">03 · Investimento Adicional</h2>
+
+        <div class="budget-table-wrap">
+          <table class="budget-table" aria-label="Tabela de investimento adicional">
+            <thead>
+              <tr>
+                <th>Descrição</th>
+                <th class="num">Qtd.</th>
+                <th class="num">Valor unit. (€)</th>
+                <th class="num">Subtotal (€)</th>
+                <th class="budget-col-action no-print"><span class="visually-hidden">Acção</span></th>
+              </tr>
+            </thead>
+            <tbody id="adenda-rows"></tbody>
+          </table>
+        </div>
+
+        <div class="budget-controls no-print">
+          <button type="button" id="btn-add-adenda-row" class="kit-btn kit-btn--sm">+ Adicionar linha</button>
+        </div>
+
+        <div class="budget-summary">
+          <div class="budget-total-row">
+            <span class="budget-total-label">Total da adenda</span>
+            <strong id="adenda-total" class="budget-total-value">0,00 €</strong>
+          </div>
+          <textarea id="adenda-tax-note" rows="1" class="budget-tax-input" data-field="adenda.taxNote" data-mirror="mirror-adenda-tax" aria-label="Nota de IVA da adenda"></textarea>
+          <div id="mirror-adenda-tax" class="print-mirror budget-tax-print" aria-hidden="true"></div>
+        </div>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section__title">04 · Aprovação</h2>
+        <textarea id="adenda-approval" class="doc-textarea" data-field="adenda.approvalNotes" data-mirror="mirror-adenda-approval" rows="2"></textarea>
+        <div id="mirror-adenda-approval" class="print-mirror" aria-hidden="true"></div>
+
+        <div class="doc-signatures" aria-label="Assinaturas da adenda">
+          <div class="doc-signature-box">
+            <div class="doc-signature-box__line"></div>
+            <p class="doc-signature-box__role">Pela – clara.</p>
+            <p class="doc-signature-box__meta">Assinatura e data</p>
+          </div>
+          <div class="doc-signature-box">
+            <div class="doc-signature-box__line"></div>
+            <p class="doc-signature-box__role">Pelo Cliente</p>
+            <p class="doc-signature-box__meta">Confirmação por e-mail ou assinatura e data</p>
+          </div>
+        </div>
+      </section>
+
+      <footer class="doc-footer doc-footer--official">
+        <div class="doc-footer__row">
+          <div><strong>– clara.</strong> · Adenda de Alteração de Âmbito</div>
+          <div>contacto@clarastudio.pt · clarastudio.pt · +351 934 342 097</div>
+        </div>
+        <div class="doc-footer__legal">Nuno Gonçalo Machado Ricardo Godinho Rodrigues · NIF 243911386 · Lisboa, Portugal</div>
+      </footer>
+    </article>
+  </section>
+
+  <!-- =========================================================
+       05 — NOTA DE ADJUDICAÇÃO / PEDIDO DE PAGAMENTO
+  ========================================================= -->
+  <section id="panel-pagamento" class="kit-panel" role="tabpanel" aria-labelledby="tab-pagamento" hidden>
+    <article class="a4-sheet" aria-label="Nota de Pagamento e Adjudicação">
+      <header class="doc-header">
+        <div class="doc-brand">
+          <p class="doc-brand__mark">– clara.</p>
+          <p class="doc-brand__sub">Pedido Informativo de Pagamento</p>
+        </div>
+        <div class="doc-header__meta">
+          <p class="doc-type">Nota de Pagamento &amp; Adjudicação</p>
+          <div class="doc-meta-list">
+            <div class="doc-meta-row">
+              <label for="pag-ref">Ref. Pagamento</label>
+              <input id="pag-ref" type="text" class="doc-meta-input" data-field="pagamento.ref">
+            </div>
+            <div class="doc-meta-row">
+              <label for="pag-prop-ref">Ref. Proposta</label>
+              <input id="pag-prop-ref" type="text" class="doc-meta-input" data-field="pagamento.proposalRef">
+            </div>
+            <div class="doc-meta-row">
+              <label for="pag-date">Emissão</label>
+              <input id="pag-date" type="text" class="doc-meta-input" data-field="pagamento.date">
+            </div>
+            <div class="doc-meta-row">
+              <label for="pag-due">Data Limite</label>
+              <input id="pag-due" type="text" class="doc-meta-input" data-field="pagamento.dueDate" placeholder="DD/MM/AAAA">
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <section class="doc-parties-grid" aria-label="Emitente e cliente">
+        <div class="doc-party-card">
+          <h2 class="doc-party-card__title">Prestador</h2>
+          <p class="doc-party-static"><strong>– clara.</strong> · Nuno Gonçalo Machado Ricardo Godinho Rodrigues</p>
+          <p class="doc-party-static doc-party-static--mono">NIF 243911386 · Lisboa, Portugal<br>contacto@clarastudio.pt · +351 934 342 097</p>
+        </div>
+        <div class="doc-party-card">
+          <h2 class="doc-party-card__title">Cliente</h2>
+          <div class="doc-field">
+            <label class="doc-field__label" for="pag-client">Entidade / Nome</label>
+            <input id="pag-client" type="text" class="doc-input" data-field="pagamento.clientCompany" placeholder="Nome da entidade ou cliente">
+          </div>
+          <div class="doc-field">
+            <label class="doc-field__label" for="pag-client-nif">NIF / NIPC</label>
+            <input id="pag-client-nif" type="text" class="doc-input doc-input--mono" data-field="pagamento.clientNif" placeholder="500 000 000">
+          </div>
+          <div class="doc-field">
+            <label class="doc-field__label" for="pag-client-contact">Contacto</label>
+            <input id="pag-client-contact" type="text" class="doc-input doc-input--mono" data-field="pagamento.clientContact" placeholder="financeiro@empresa.pt">
+          </div>
+        </div>
+      </section>
+
+      <section class="doc-section doc-section--allow-break">
+        <h2 class="doc-section__title">01 · Discriminação do Pagamento</h2>
+
+        <div class="budget-table-wrap">
+          <table class="budget-table" aria-label="Tabela de pagamento">
+            <thead>
+              <tr>
+                <th>Descrição</th>
+                <th class="num">Qtd.</th>
+                <th class="num">Valor unit. (€)</th>
+                <th class="num">Subtotal (€)</th>
+                <th class="budget-col-action no-print"><span class="visually-hidden">Acção</span></th>
+              </tr>
+            </thead>
+            <tbody id="pagamento-rows"></tbody>
+          </table>
+        </div>
+
+        <div class="budget-controls no-print">
+          <button type="button" id="btn-add-pagamento-row" class="kit-btn kit-btn--sm">+ Adicionar linha</button>
+        </div>
+
+        <div class="budget-summary">
+          <div class="budget-total-row">
+            <span class="budget-total-label">Total a liquidar</span>
+            <strong id="pagamento-total" class="budget-total-value">475,00 €</strong>
+          </div>
+          <textarea id="pag-tax-note" rows="1" class="budget-tax-input" data-field="pagamento.taxNote" data-mirror="mirror-pag-tax" aria-label="Nota de IVA do pagamento"></textarea>
+          <div id="mirror-pag-tax" class="print-mirror budget-tax-print" aria-hidden="true"></div>
+        </div>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section__title">02 · Dados para Transferência Bancária</h2>
+        <div class="doc-bank-box">
+          <div class="doc-bank-grid">
+            <div class="doc-field">
+              <label class="doc-field__label" for="provider-bank-holder">Titular</label>
+              <input id="provider-bank-holder" type="text" class="doc-input" data-field="provider.bankHolder">
+            </div>
+            <div class="doc-field">
+              <label class="doc-field__label" for="provider-bank-name">Banco</label>
+              <input id="provider-bank-name" type="text" class="doc-input" data-field="provider.bankName" placeholder="Ex.: Millennium BCP / Revolut">
+            </div>
+            <div class="doc-field doc-field--full">
+              <label class="doc-field__label" for="provider-bank-iban">IBAN</label>
+              <input id="provider-bank-iban" type="text" class="doc-input doc-input--mono" data-field="provider.bankIban" placeholder="PT50 0000 0000 0000 0000 0000 0">
+            </div>
+            <div class="doc-field doc-field--full">
+              <label class="doc-field__label" for="provider-bank-desc">Descrição sugerida na transferência</label>
+              <input id="provider-bank-desc" type="text" class="doc-input doc-input--mono" data-field="provider.bankDesc">
+            </div>
+          </div>
+        </div>
+
+        <div class="doc-legal-note" id="pag-legal-note-box">
+          Este documento é uma nota informativa de cobrança/adjudicação e não substitui factura. A factura-recibo oficial será emitida no Portal das Finanças (NIF 243911386) após boa cobrança.
+        </div>
+      </section>
+
+      <footer class="doc-footer doc-footer--official">
+        <div class="doc-footer__row">
+          <div><strong>– clara.</strong> · Nota de Pagamento &amp; Adjudicação</div>
+          <div>contacto@clarastudio.pt · clarastudio.pt · +351 934 342 097</div>
+        </div>
+        <div class="doc-footer__legal">Nuno Gonçalo Machado Ricardo Godinho Rodrigues · NIF 243911386 · Lisboa, Portugal</div>
+      </footer>
+    </article>
+  </section>
+
+  <!-- =========================================================
+       06 — CHECKLIST DE ENTREGA & LANÇAMENTO (INTERNA)
+  ========================================================= -->
+  <section id="panel-checklist" class="kit-panel" role="tabpanel" aria-labelledby="tab-checklist" hidden>
     <article class="a4-sheet" aria-label="Checklist de Entrega e Lançamento">
       <header class="doc-header">
         <div class="doc-brand">
           <p class="doc-brand__mark">– clara.</p>
-          <p class="doc-brand__sub">Controlo Técnico &amp; Comercial de Entrega</p>
+          <p class="doc-brand__sub">Controlo Técnico &amp; Comercial de Entrega (Interna)</p>
         </div>
-
         <div class="doc-header__meta">
           <p class="doc-type">Checklist de Entrega &amp; Lançamento</p>
           <div class="doc-meta-list">
             <div class="doc-meta-row">
               <label for="check-date">Data</label>
-              <input id="check-date" type="text" class="doc-meta-input" data-field="check.date" value="">
+              <input id="check-date" type="text" class="doc-meta-input" data-field="check.date">
             </div>
             <div class="doc-meta-row">
               <span id="check-progress" class="checklist-progress">0 / 14 concluídos</span>
@@ -561,20 +846,333 @@
       </section>
 
       <section class="doc-section">
-        <h2 class="doc-section__title">Observações Finais &amp; Registo de Acessos</h2>
-        <textarea
-          id="check-notes"
-          class="doc-textarea"
-          data-field="check.notes"
-          data-mirror="mirror-check-notes"
-          rows="3"
-          placeholder="Registo de contas entregues, notas de alojamento ou próximos pontos acordados com o cliente."></textarea>
+        <h2 class="doc-section__title">Observações Finais &amp; Registo Interno</h2>
+        <textarea id="check-notes" class="doc-textarea" data-field="check.notes" data-mirror="mirror-check-notes" rows="3" placeholder="Notas técnicas internas, pendentes ou próximos passos acordados com o cliente."></textarea>
         <div id="mirror-check-notes" class="print-mirror" aria-hidden="true"></div>
       </section>
 
-      <footer class="doc-footer">
-        <div><strong>– clara.</strong> · Registo de Entrega &amp; Lançamento</div>
-        <div>contacto@clarastudio.pt · clarastudio.pt</div>
+      <footer class="doc-footer doc-footer--official">
+        <div class="doc-footer__row">
+          <div><strong>– clara.</strong> · Checklist de Entrega &amp; Lançamento (Interna)</div>
+          <div>contacto@clarastudio.pt · clarastudio.pt · +351 934 342 097</div>
+        </div>
+        <div class="doc-footer__legal">Nuno Gonçalo Machado Ricardo Godinho Rodrigues · NIF 243911386 · Lisboa, Portugal</div>
+      </footer>
+    </article>
+  </section>
+
+  <!-- =========================================================
+       07 — GUIA DE ACESSOS, INFRA-ESTRUTURA & PROPRIEDADE
+  ========================================================= -->
+  <section id="panel-acessos" class="kit-panel" role="tabpanel" aria-labelledby="tab-acessos" hidden>
+    <article class="a4-sheet" aria-label="Guia de Acessos, Infra-estrutura e Propriedade Digital">
+      <header class="doc-header">
+        <div class="doc-brand">
+          <p class="doc-brand__mark">– clara.</p>
+          <p class="doc-brand__sub">Entrega de Activos Digitais ao Cliente</p>
+        </div>
+        <div class="doc-header__meta">
+          <p class="doc-type">Guia de Acessos &amp; Propriedade Digital</p>
+          <div class="doc-meta-list">
+            <div class="doc-meta-row">
+              <label for="acessos-date">Data</label>
+              <input id="acessos-date" type="text" class="doc-meta-input" data-field="acessos.date">
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <section class="doc-client-grid" aria-label="Dados do projecto entregue">
+        <div class="doc-field">
+          <label class="doc-field__label" for="acessos-client">Cliente / Organização</label>
+          <input id="acessos-client" type="text" class="doc-input" data-field="acessos.clientCompany" placeholder="Nome do cliente">
+        </div>
+        <div class="doc-field">
+          <label class="doc-field__label" for="acessos-project">Projecto</label>
+          <input id="acessos-project" type="text" class="doc-input" data-field="acessos.projectTitle" placeholder="Designação do projecto">
+        </div>
+        <div class="doc-field doc-field--full">
+          <label class="doc-field__label" for="acessos-domain">Domínio principal</label>
+          <input id="acessos-domain" type="text" class="doc-input doc-input--mono" data-field="acessos.domain" placeholder="https://dominio.pt">
+        </div>
+      </section>
+
+      <section class="doc-section doc-section--allow-break">
+        <h2 class="doc-section__title">01 · Inventário de Activos &amp; Contas Titulares</h2>
+
+        <div class="budget-table-wrap">
+          <table class="access-table" aria-label="Inventário de acessos e serviços">
+            <thead>
+              <tr>
+                <th>Serviço / Activo</th>
+                <th>Fornecedor / URL</th>
+                <th>Conta Titular (E-mail)</th>
+                <th>Notas / Renovação</th>
+                <th class="budget-col-action no-print"><span class="visually-hidden">Acção</span></th>
+              </tr>
+            </thead>
+            <tbody id="acessos-rows"></tbody>
+          </table>
+        </div>
+
+        <div class="budget-controls no-print">
+          <button type="button" id="btn-add-acesso-row" class="kit-btn kit-btn--sm">+ Adicionar linha</button>
+        </div>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section__title">02 · Nota de Segurança</h2>
+        <div class="doc-security-note">
+          <p class="doc-security-note__title">Protecção de Credenciais &amp; 2FA</p>
+          <textarea id="acessos-security" class="doc-textarea" data-field="acessos.securityNote" data-mirror="mirror-acessos-security" rows="3"></textarea>
+          <div id="mirror-acessos-security" class="print-mirror" aria-hidden="true"></div>
+        </div>
+      </section>
+
+      <footer class="doc-footer doc-footer--official">
+        <div class="doc-footer__row">
+          <div><strong>– clara.</strong> · Guia de Acessos &amp; Propriedade Digital</div>
+          <div>contacto@clarastudio.pt · clarastudio.pt · +351 934 342 097</div>
+        </div>
+        <div class="doc-footer__legal">Nuno Gonçalo Machado Ricardo Godinho Rodrigues · NIF 243911386 · Lisboa, Portugal</div>
+      </footer>
+    </article>
+  </section>
+
+  <!-- =========================================================
+       08 — AUTO DE ACEITAÇÃO & ENTREGA FINAL
+  ========================================================= -->
+  <section id="panel-auto" class="kit-panel" role="tabpanel" aria-labelledby="tab-auto" hidden>
+    <article class="a4-sheet" aria-label="Auto de Aceitação e Entrega Final">
+      <header class="doc-header">
+        <div class="doc-brand">
+          <p class="doc-brand__mark">– clara.</p>
+          <p class="doc-brand__sub">Encerramento Formal de Projecto</p>
+        </div>
+        <div class="doc-header__meta">
+          <p class="doc-type">Auto de Aceitação &amp; Fecho de Projecto</p>
+          <div class="doc-meta-list">
+            <div class="doc-meta-row">
+              <label for="auto-ref">Ref. Auto</label>
+              <input id="auto-ref" type="text" class="doc-meta-input" data-field="auto.ref">
+            </div>
+            <div class="doc-meta-row">
+              <label for="auto-prop-ref">Ref. Proposta</label>
+              <input id="auto-prop-ref" type="text" class="doc-meta-input" data-field="auto.proposalRef">
+            </div>
+            <div class="doc-meta-row">
+              <label for="auto-date">Data de Entrega</label>
+              <input id="auto-date" type="text" class="doc-meta-input" data-field="auto.date">
+            </div>
+            <div class="doc-meta-row">
+              <span id="auto-progress" class="checklist-progress">0 / 4 concluídos</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <section class="doc-client-grid" aria-label="Identificação do projecto">
+        <div class="doc-field">
+          <label class="doc-field__label" for="auto-project">Projecto</label>
+          <input id="auto-project" type="text" class="doc-input" data-field="auto.projectTitle" placeholder="Designação do projecto">
+        </div>
+        <div class="doc-field">
+          <label class="doc-field__label" for="auto-client">Cliente / Organização</label>
+          <input id="auto-client" type="text" class="doc-input" data-field="auto.clientCompany" placeholder="Nome da organização">
+        </div>
+        <div class="doc-field doc-field--full">
+          <label class="doc-field__label" for="auto-domain">Domínio em produção</label>
+          <input id="auto-domain" type="text" class="doc-input doc-input--mono" data-field="auto.domain" placeholder="https://dominio.pt">
+        </div>
+      </section>
+
+      <section class="checklist-group">
+        <h2 class="doc-section__title">01 · Entregáveis Validados</h2>
+        <ul class="checklist-list">
+          <li class="checklist-item">
+            <input id="auto-chk-prod" type="checkbox" data-auto-check="prod">
+            <label for="auto-chk-prod">Website ou aplicação publicado em produção e funcional em telemóvel e computador.</label>
+          </li>
+          <li class="checklist-item">
+            <input id="auto-chk-https" type="checkbox" data-auto-check="https">
+            <label for="auto-chk-https">Domínio configurado e certificado HTTPS / SSL activo.</label>
+          </li>
+          <li class="checklist-item">
+            <input id="auto-chk-access" type="checkbox" data-auto-check="access">
+            <label for="auto-chk-access">Código-fonte, contas e guia de acessos entregues ao Cliente.</label>
+          </li>
+          <li class="checklist-item">
+            <input id="auto-chk-handover" type="checkbox" data-auto-check="handover">
+            <label for="auto-chk-handover">Sessão de autonomia ou instruções de utilização concluídas com a equipa.</label>
+          </li>
+        </ul>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section__title">02 · Garantia &amp; Suporte Pós-Entrega</h2>
+        <textarea id="auto-warranty" class="doc-textarea" data-field="auto.warrantyNotes" data-mirror="mirror-auto-warranty" rows="3"></textarea>
+        <div id="mirror-auto-warranty" class="print-mirror" aria-hidden="true"></div>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section__title">03 · Declaração de Aceitação</h2>
+        <textarea id="auto-declaration" class="doc-textarea" data-field="auto.declaration" data-mirror="mirror-auto-declaration" rows="2"></textarea>
+        <div id="mirror-auto-declaration" class="print-mirror" aria-hidden="true"></div>
+
+        <div class="doc-signatures" aria-label="Assinaturas de aceitação">
+          <div class="doc-signature-box">
+            <div class="doc-signature-box__line"></div>
+            <p class="doc-signature-box__role">Pelo Cliente</p>
+            <p class="doc-signature-box__meta">Nome, cargo e data</p>
+          </div>
+          <div class="doc-signature-box">
+            <div class="doc-signature-box__line"></div>
+            <p class="doc-signature-box__role">Pela – clara.</p>
+            <p class="doc-signature-box__meta">Nuno Gonçalo Machado Ricardo Godinho Rodrigues · NIF 243911386</p>
+          </div>
+        </div>
+      </section>
+
+      <footer class="doc-footer doc-footer--official">
+        <div class="doc-footer__row">
+          <div><strong>– clara.</strong> · Auto de Aceitação &amp; Entrega Final</div>
+          <div>contacto@clarastudio.pt · clarastudio.pt · +351 934 342 097</div>
+        </div>
+        <div class="doc-footer__legal">Nuno Gonçalo Machado Ricardo Godinho Rodrigues · NIF 243911386 · Lisboa, Portugal</div>
+      </footer>
+    </article>
+  </section>
+
+  <!-- =========================================================
+       09 — ACORDO DE CONFIDENCIALIDADE (NDA)
+  ========================================================= -->
+  <section id="panel-nda" class="kit-panel" role="tabpanel" aria-labelledby="tab-nda" hidden>
+
+    <div class="doc-toolbar-note no-print">
+      <div class="doc-inline-control">
+        <label class="doc-field__label" for="nda-type-select">Modalidade de confidencialidade</label>
+        <select id="nda-type-select" class="doc-select" aria-label="Modalidade de confidencialidade">
+          <option value="mutuo">Mútuo (recíproco)</option>
+          <option value="unilateral">Unilateral (receptor: – clara.)</option>
+        </select>
+      </div>
+    </div>
+
+    <article class="a4-sheet" aria-label="Acordo de Confidencialidade">
+      <header class="doc-header">
+        <div class="doc-brand">
+          <p class="doc-brand__mark">– clara.</p>
+          <p id="nda-doc-subtitle" class="doc-brand__sub">Protecção Recíproca de Informação Confidencial</p>
+        </div>
+        <div class="doc-header__meta">
+          <p id="nda-doc-title" class="doc-type">Acordo de Confidencialidade (NDA Mútuo)</p>
+          <div class="doc-meta-list">
+            <div class="doc-meta-row">
+              <label for="nda-ref">Ref.</label>
+              <input id="nda-ref" type="text" class="doc-meta-input" data-field="nda.ref">
+            </div>
+            <div class="doc-meta-row">
+              <label for="nda-date">Data</label>
+              <input id="nda-date" type="text" class="doc-meta-input" data-field="nda.date">
+            </div>
+            <div class="doc-meta-row">
+              <label for="nda-validity">Vigência</label>
+              <input id="nda-validity" type="text" class="doc-meta-input" data-field="nda.validity">
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <section class="doc-parties-grid" aria-label="Partes outorgantes">
+        <div class="doc-party-card">
+          <h2 id="nda-party-a-role" class="doc-party-card__title">Primeira Outorgante (– clara.)</h2>
+          <p class="doc-party-static">Nuno Gonçalo Machado Ricardo Godinho Rodrigues, a operar sob a marca <strong>– clara.</strong></p>
+          <p class="doc-party-static doc-party-static--mono">NIF 243911386 · Lisboa, Portugal<br>contacto@clarastudio.pt · +351 934 342 097</p>
+        </div>
+        <div class="doc-party-card">
+          <h2 id="nda-party-b-role" class="doc-party-card__title">Segunda Outorgante (Contraparte)</h2>
+          <div class="doc-field">
+            <label class="doc-field__label" for="nda-cp-name">Nome / Denominação</label>
+            <input id="nda-cp-name" type="text" class="doc-input" data-field="nda.counterpartyName" placeholder="Empresa ou nome completo">
+          </div>
+          <div class="doc-field">
+            <label class="doc-field__label" for="nda-cp-nif">NIF / NIPC</label>
+            <input id="nda-cp-nif" type="text" class="doc-input doc-input--mono" data-field="nda.counterpartyNif" placeholder="500 000 000">
+          </div>
+          <div class="doc-field">
+            <label class="doc-field__label" for="nda-cp-address">Morada</label>
+            <input id="nda-cp-address" type="text" class="doc-input" data-field="nda.counterpartyAddress" placeholder="Morada completa">
+          </div>
+          <div class="doc-field">
+            <label class="doc-field__label" for="nda-cp-rep">Representante</label>
+            <input id="nda-cp-rep" type="text" class="doc-input" data-field="nda.counterpartyRep" placeholder="Nome e qualidade">
+          </div>
+          <div class="doc-field">
+            <label class="doc-field__label" for="nda-cp-email">E-mail</label>
+            <input id="nda-cp-email" type="text" class="doc-input doc-input--mono" data-field="nda.counterpartyEmail" placeholder="contacto@contraparte.pt">
+          </div>
+        </div>
+      </section>
+
+      <section class="doc-section doc-section--allow-break">
+        <h2 class="doc-section__title">Cláusulas de Confidencialidade</h2>
+
+        <div class="doc-clause">
+          <h3 class="doc-clause__title">01 · Definição de Informação Confidencial</h3>
+          <textarea id="nda-c01" class="doc-textarea" data-field="nda.c01" data-mirror="mirror-nda-c01" rows="3"></textarea>
+          <div id="mirror-nda-c01" class="print-mirror" aria-hidden="true"></div>
+        </div>
+
+        <div class="doc-clause">
+          <h3 class="doc-clause__title">02 · Obrigações de Sigilo e Acesso Restrito</h3>
+          <textarea id="nda-c02" class="doc-textarea" data-field="nda.c02" data-mirror="mirror-nda-c02" rows="2"></textarea>
+          <div id="mirror-nda-c02" class="print-mirror" aria-hidden="true"></div>
+        </div>
+
+        <div class="doc-clause">
+          <h3 class="doc-clause__title">03 · Não Utilização para Treino de Modelos de IA</h3>
+          <textarea id="nda-c03" class="doc-textarea" data-field="nda.c03" data-mirror="mirror-nda-c03" rows="2"></textarea>
+          <div id="mirror-nda-c03" class="print-mirror" aria-hidden="true"></div>
+        </div>
+
+        <div class="doc-clause">
+          <h3 class="doc-clause__title">04 · Excepções Legais</h3>
+          <textarea id="nda-c04" class="doc-textarea" data-field="nda.c04" data-mirror="mirror-nda-c04" rows="2"></textarea>
+          <div id="mirror-nda-c04" class="print-mirror" aria-hidden="true"></div>
+        </div>
+
+        <div class="doc-clause">
+          <h3 class="doc-clause__title">05 · Destruição / Devolução de Materiais</h3>
+          <textarea id="nda-c05" class="doc-textarea" data-field="nda.c05" data-mirror="mirror-nda-c05" rows="2"></textarea>
+          <div id="mirror-nda-c05" class="print-mirror" aria-hidden="true"></div>
+        </div>
+
+        <div class="doc-clause">
+          <h3 class="doc-clause__title">06 · Prazo de Vigência &amp; Lei Aplicável</h3>
+          <textarea id="nda-c06" class="doc-textarea" data-field="nda.c06" data-mirror="mirror-nda-c06" rows="2"></textarea>
+          <div id="mirror-nda-c06" class="print-mirror" aria-hidden="true"></div>
+        </div>
+      </section>
+
+      <section class="doc-signatures" aria-label="Assinaturas do NDA">
+        <div class="doc-signature-box">
+          <div class="doc-signature-box__line"></div>
+          <p class="doc-signature-box__role">Pela – clara.</p>
+          <p class="doc-signature-box__meta">Nuno Gonçalo Machado Ricardo Godinho Rodrigues · NIF 243911386</p>
+        </div>
+        <div class="doc-signature-box">
+          <div class="doc-signature-box__line"></div>
+          <p class="doc-signature-box__role">Pela Contraparte</p>
+          <p class="doc-signature-box__meta">Nome, qualidade e data</p>
+        </div>
+      </section>
+
+      <footer class="doc-footer doc-footer--official">
+        <div class="doc-footer__row">
+          <div><strong>– clara.</strong> · Acordo de Confidencialidade (NDA)</div>
+          <div>contacto@clarastudio.pt · clarastudio.pt · +351 934 342 097</div>
+        </div>
+        <div class="doc-footer__legal">Nuno Gonçalo Machado Ricardo Godinho Rodrigues · NIF 243911386 · Lisboa, Portugal</div>
       </footer>
     </article>
   </section>

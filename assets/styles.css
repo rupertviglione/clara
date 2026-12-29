@@ -2799,25 +2799,64 @@ body.modelos-body::before {
   padding: 0.4rem 0.7rem;
 }
 
+.kit-topbar__nav-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  border-top: 1px solid #e5e5e5;
+  padding-top: 0.65rem;
+}
+
+.kit-tab-groups {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1.35rem;
+}
+
+.kit-tab-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.3rem;
+}
+
+.kit-tab-group__label {
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #666666;
+  margin-right: 0.3rem;
+  white-space: nowrap;
+}
+
+.kit-tab-group__list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.2rem;
+}
+
 .kit-tabs {
   display: flex;
   flex-wrap: wrap;
   gap: 0.4rem;
-  border-top: 1px solid #e5e5e5;
-  padding-top: 0.75rem;
 }
 
 .kit-tab {
   font-family: var(--font-mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.05em;
+  font-size: 0.69rem;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
-  padding: 0.55rem 0.9rem;
+  padding: 0.38rem 0.62rem;
   background: transparent;
   color: #555555;
   border: 1px solid transparent;
   border-bottom: 2px solid transparent;
   cursor: pointer;
+  white-space: nowrap;
   transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
 }
 
@@ -3024,6 +3063,10 @@ body.modelos-body::before {
   border-bottom: 1px solid #e5e5e5;
   break-inside: avoid;
   page-break-inside: avoid;
+}
+
+.doc-client-grid--three {
+  grid-template-columns: 1.25fr 1fr 1.15fr;
 }
 
 .doc-field {
@@ -3280,12 +3323,23 @@ body.modelos-body::before {
 .budget-tax-input {
   font-family: var(--font-mono);
   font-size: 0.7rem;
+  line-height: 1.45;
   color: #555555;
   background: transparent;
   border: none;
   border-bottom: 1px dashed #e0e0e0;
   padding: 0.2rem 0;
   width: 100%;
+  resize: none;
+  overflow: hidden;
+  display: block;
+}
+
+.budget-tax-print {
+  font-family: var(--font-mono);
+  font-size: 7.4pt;
+  line-height: 1.4;
+  color: #444444;
 }
 
 .budget-tax-input:focus {
@@ -3375,6 +3429,295 @@ body.modelos-body::before {
 
 .budget-condition-line[hidden] {
   display: none;
+}
+
+/* Inline controls (payment scheme, NDA type) */
+.doc-inline-control {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+}
+
+.doc-select {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: #000000;
+  background: #ffffff;
+  border: 1px solid #000000;
+  padding: 0.38rem 0.65rem;
+  cursor: pointer;
+  max-width: 100%;
+}
+
+.doc-select:focus-visible {
+  outline: 2px solid #000000;
+  outline-offset: 1px;
+}
+
+.doc-toolbar-note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem 1rem;
+  margin-bottom: 1.15rem;
+}
+
+/* Parties (Prestador / Cliente) */
+.doc-parties-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem 2rem;
+  padding-bottom: 1.35rem;
+  margin-bottom: 1.65rem;
+  border-bottom: 1px solid #e5e5e5;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.doc-party-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.doc-party-card__title {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #000000;
+  margin: 0 0 0.15rem;
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid #dddddd;
+}
+
+.doc-party-static {
+  font-family: var(--font-serif);
+  font-size: 0.94rem;
+  line-height: 1.5;
+  color: #111111;
+  margin: 0;
+}
+
+.doc-party-static--mono {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: #444444;
+}
+
+/* Clauses */
+.doc-clause {
+  margin-bottom: 1.15rem;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.doc-clause__title {
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #000000;
+  margin: 0 0 0.4rem;
+}
+
+.doc-clause .doc-textarea {
+  min-height: 3.4rem;
+  padding: 0.6rem 0.75rem;
+  font-size: 0.94rem;
+  line-height: 1.55;
+}
+
+/* Bank Details Box & Legal Note */
+.doc-bank-box {
+  border: 1px solid #000000;
+  padding: 1rem 1.15rem;
+  background: #fafafa;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.doc-bank-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem 1.5rem;
+}
+
+.doc-legal-note {
+  margin-top: 1rem;
+  padding: 0.75rem 0.95rem;
+  border-left: 2px solid #000000;
+  background: #f8f8f7;
+  font-family: var(--font-serif);
+  font-size: 0.9rem;
+  font-style: italic;
+  line-height: 1.5;
+  color: #222222;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+/* Security Callout (Guia de Acessos) */
+.doc-security-note {
+  border: 1px solid #000000;
+  padding: 0.9rem 1.1rem;
+  background: #f8f8f7;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.doc-security-note__title {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin: 0 0 0.35rem;
+  color: #000000;
+}
+
+.doc-security-note__text {
+  font-family: var(--font-serif);
+  font-size: 0.92rem;
+  line-height: 1.52;
+  color: #111111;
+  margin: 0;
+}
+
+/* Access Handoff Table */
+.access-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 0.75rem;
+}
+
+.access-table th {
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #555555;
+  text-align: left;
+  padding: 0.5rem 0.35rem;
+  border-bottom: 1px solid #000000;
+}
+
+.access-table td {
+  padding: 0.45rem 0.35rem;
+  border-bottom: 1px solid #e5e5e5;
+  vertical-align: top;
+}
+
+.access-table tr {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.access-input {
+  font-family: var(--font-serif);
+  font-size: 0.86rem;
+  line-height: 1.38;
+  color: #000000;
+  background: transparent;
+  border: none;
+  border-bottom: 1px dashed transparent;
+  width: 100%;
+  min-width: 100px;
+  padding: 0.18rem 0.1rem;
+  resize: none;
+  overflow: hidden;
+  display: block;
+}
+
+.access-input--mono {
+  font-family: var(--font-mono);
+  font-size: 0.73rem;
+  word-break: break-word;
+}
+
+.access-print {
+  font-family: var(--font-serif);
+  font-size: 8.6pt;
+  line-height: 1.35;
+}
+
+.access-print--mono {
+  font-family: var(--font-mono);
+  font-size: 7.2pt;
+  word-break: break-word;
+}
+
+.access-input:hover,
+.access-input:focus {
+  outline: none;
+  border-bottom-color: #000000;
+  background: #fafafa;
+}
+
+/* Dual Signatures */
+.doc-signatures {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.25rem;
+  margin-top: 1.75rem;
+  padding-top: 0.5rem;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.doc-signature-box {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.doc-signature-box__line {
+  height: 2.6rem;
+  border-bottom: 1px solid #000000;
+  margin-bottom: 0.2rem;
+}
+
+.doc-signature-box__role {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #000000;
+  margin: 0;
+}
+
+.doc-signature-box__meta {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  color: #555555;
+  margin: 0;
+}
+
+.doc-footer--official {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.3rem;
+}
+
+.doc-footer__row {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.25rem 1rem;
+}
+
+.doc-footer__legal {
+  font-size: 0.65rem;
+  color: #666666;
+  letter-spacing: 0.02em;
 }
 
 /* Checklist */
@@ -3494,8 +3837,18 @@ body.modelos-body::before {
     text-align: left;
   }
 
-  .doc-client-grid {
+  .doc-client-grid,
+  .doc-client-grid--three,
+  .doc-parties-grid,
+  .doc-bank-grid,
+  .doc-signatures {
     grid-template-columns: 1fr;
+  }
+
+  .kit-tab-groups {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
   }
 
   .kit-actions {
@@ -3512,7 +3865,7 @@ body.modelos-body::before {
 ------------------------- */
 @page {
   size: A4;
-  margin: 16mm 18mm;
+  margin: 12mm 14mm;
 }
 
 @media print {
@@ -3528,7 +3881,7 @@ body.modelos-body::before {
     color: #000000 !important;
     margin: 0 !important;
     padding: 0 !important;
-    font-size: 10.5pt !important;
+    font-size: 9.8pt !important;
   }
 
   .no-print,
@@ -3565,25 +3918,40 @@ body.modelos-body::before {
   }
 
   .doc-header {
-    padding-bottom: 10pt;
-    margin-bottom: 14pt;
+    padding-bottom: 8pt;
+    margin-bottom: 10pt;
   }
 
   .doc-client-grid {
-    gap: 8pt 18pt;
-    padding-bottom: 12pt;
-    margin-bottom: 14pt;
+    gap: 6pt 14pt;
+    padding-bottom: 9pt;
+    margin-bottom: 10pt;
   }
 
   .doc-section {
-    margin-bottom: 14pt;
+    margin-bottom: 10pt;
+  }
+
+  .doc-section__title {
+    margin-bottom: 6pt;
+    padding-bottom: 3pt;
+  }
+
+  .doc-clause {
+    margin-bottom: 7pt;
+  }
+
+  .doc-clause__title {
+    margin-bottom: 2pt;
   }
 
   .doc-input,
   .doc-meta-input,
   .budget-desc-input,
   .budget-num-input,
-  .budget-tax-input {
+  .budget-tax-input,
+  .access-input,
+  .doc-select {
     border: none !important;
     background: transparent !important;
     padding: 0 !important;
@@ -3594,12 +3962,15 @@ body.modelos-body::before {
   .doc-input::placeholder,
   .doc-meta-input::placeholder,
   .budget-desc-input::placeholder,
-  .budget-tax-input::placeholder {
+  .budget-tax-input::placeholder,
+  .access-input::placeholder {
     color: transparent !important;
   }
 
   .doc-textarea,
-  .budget-desc-input {
+  .budget-desc-input,
+  .budget-tax-input,
+  .access-input {
     display: none !important;
   }
 
@@ -3607,18 +3978,52 @@ body.modelos-body::before {
     display: block !important;
   }
 
+  .doc-section .print-mirror {
+    font-size: 9.4pt;
+    line-height: 1.44;
+  }
+
+  .doc-clause .print-mirror {
+    font-size: 8.8pt;
+    line-height: 1.38;
+  }
+
+  .doc-parties-grid {
+    gap: 8pt 16pt;
+    padding-bottom: 8pt;
+    margin-bottom: 10pt;
+  }
+
+  .doc-bank-box,
+  .doc-security-note,
+  .doc-legal-note {
+    background: transparent !important;
+  }
+
+  .doc-signatures {
+    margin-top: 12pt;
+    gap: 18pt;
+  }
+
   .budget-table-wrap {
     overflow: visible !important;
   }
 
   .budget-table th,
-  .budget-table td {
-    padding: 5pt 4pt;
+  .budget-table td,
+  .access-table th,
+  .access-table td {
+    padding: 3.5pt 3pt;
+  }
+
+  .budget-conditions {
+    margin-top: 8pt;
+    padding-top: 6pt;
   }
 
   .doc-footer {
-    margin-top: 18pt;
-    padding-top: 8pt;
+    margin-top: 12pt;
+    padding-top: 6pt;
   }
 }
 
